@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="45" height="44" viewBox="0 0 45 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ant-design:calendar-filled" clip-path="url(#clip0_0_168)">
+<path id="Vector" d="M0 42.24C0 43.2135 0.804375 44 1.8 44H43.2C44.1956 44 45 43.2135 45 42.24V19.14H0V42.24ZM43.2 3.96H33.75V0.44C33.75 0.198 33.5475 0 33.3 0H30.15C29.9025 0 29.7 0.198 29.7 0.44V3.96H15.3V0.44C15.3 0.198 15.0975 0 14.85 0H11.7C11.4525 0 11.25 0.198 11.25 0.44V3.96H1.8C0.804375 3.96 0 4.7465 0 5.72V15.4H45V5.72C45 4.7465 44.1956 3.96 43.2 3.96Z" fill="#B8B8B8"/>
+</g>
+<defs>
+<clipPath id="clip0_0_168">
+<rect width="45" height="44" fill="white"/>
+</clipPath>
+</defs>
+</svg>
