@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cars, testimonials, categories, locations } from "../data/carData";
+import AIAssistant from "../components/AIAssistant";
 
 const imgSiteLogo = "/assets/f93be.png";
 
@@ -367,6 +368,23 @@ export default function CarRental() {
               >
                 See all cars
                 <span className="group-hover:translate-x-1 transition-transform"><IconChevron dir="right" /></span>
+              </button>
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent("autoflow:open-assistant"))}
+                className="flex items-center gap-2 bg-white/10 border border-white/15 text-white px-5 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/15 transition-all backdrop-blur"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                  <path
+                    d="M12 3a7 7 0 00-7 7c0 1.6.5 3.05 1.4 4.25L5 19l4.9-1.3A7 7 0 1012 3z"
+                    stroke="#5C86FF"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="9" cy="10" r="1" fill="#5C86FF" />
+                  <circle cx="12" cy="10" r="1" fill="#5C86FF" />
+                  <circle cx="15" cy="10" r="1" fill="#5C86FF" />
+                </svg>
+                Ask AI Advisor
               </button>
             </div>
             <div className="flex items-center gap-8">
@@ -885,6 +903,8 @@ export default function CarRental() {
           </div>
         </div>
       </footer>
+
+      <AIAssistant />
     </div>
   );
 }
