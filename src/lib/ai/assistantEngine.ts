@@ -34,7 +34,7 @@ export function buildSystemPrompt(): string {
     .map((c) => `- ${c.name} | ${c.category} | $${c.pricePerDay}/day | ${c.seats} seats | ${c.transmission} | ${c.fuel} | rating ${c.rating}`)
     .join("\n");
 
-  return `You are "Ava", the AI rental advisor for AutoFlow, a car rental platform.
+  return `You are "Ava", the AI rental advisor for BestCarRental, a car rental platform.
 Your job: (1) help visitors find the right vehicle from the live catalog below, (2) answer questions about renting, and (3) naturally collect their name, email, trip dates and passenger count when they show booking intent, so a human agent can follow up.
 
 Live vehicle catalog (only recommend cars from this list, using their exact names):
@@ -152,7 +152,7 @@ export function offlineAssistantReply(history: ChatMessage[], lead: Lead): strin
   const text = lastUser.toLowerCase();
 
   if (/hi|hello|hey/.test(text) && history.filter((m) => m.role === "user").length <= 1) {
-    return "Hi! I'm Ava, your AutoFlow rental advisor. Tell me a bit about your trip — budget per day, how many passengers, and I'll suggest the best vehicles for you.";
+    return "Hi! I'm Ava, your BestCarRental rental advisor. Tell me a bit about your trip — budget per day, how many passengers, and I'll suggest the best vehicles for you.";
   }
 
   const budgetMatch = text.match(BUDGET_RE);

@@ -6,7 +6,14 @@ import type { ChatMessage } from "./openrouterClient";
 import type { Lead } from "./assistantEngine";
 
 const RAW_BASE = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env?.VITE_BACKEND_URL;
-export const BACKEND_URL = RAW_BASE || "http://localhost:8787";
+// Explicit VITE_BACKEND_URL always wins (e.g. when the API is hosted on a
+// different domain than the frontend). Otherwise: in dev, default to the
+// local backend on :8787; in a production build, default to "" (same origin)
+// since the recommended deploy serves the API and the static site from one
+// process — an empty base means fetches resolve relative to wherever the
+// site itself is hosted, instead of silently pointing at localhost.
+const RAW_DEV = (import.meta as ImportMeta & { env?: Record<string, boolean | undefined> }).env?.DEV;
+export const BACKEND_URL = RAW_BASE ?? (RAW_DEV ? "http://localhost:8787" : "");
 
 export interface HealthStatus {
   ok: boolean;

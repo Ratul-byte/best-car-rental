@@ -442,7 +442,7 @@ export default function CarRental() {
                 <span className="group-hover:translate-x-1 transition-transform"><IconChevron dir="right" /></span>
               </button>
               <button
-                onClick={() => window.dispatchEvent(new CustomEvent("autoflow:open-assistant"))}
+                onClick={() => window.dispatchEvent(new CustomEvent("bestcarrental:open-assistant"))}
                 className="flex items-center gap-2 bg-white/10 border border-white/15 text-white px-5 py-3.5 rounded-xl font-semibold text-sm hover:bg-white/15 transition-all backdrop-blur"
               >
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none">

@@ -6,7 +6,7 @@ function NavBar() {
   const loc = useLocation();
   return (
     <div className="fixed top-0 left-0 right-0 z-50 bg-[#092c4c] text-white flex items-center gap-4 px-6 py-3 text-sm font-['Nunito_Sans'] shadow-lg">
-      <span className="font-bold text-[#FF9F43] mr-4 text-base">AutoFlow</span>
+      <span className="font-bold text-[#FF9F43] mr-4 text-base">BestCarRental</span>
       <Link
         to="/"
         className={`px-3 py-1 rounded transition-colors ${loc.pathname === "/" ? "bg-[#FF9F43] text-white" : "hover:bg-white/10"}`}

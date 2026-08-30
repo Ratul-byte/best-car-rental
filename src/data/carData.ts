@@ -224,7 +224,7 @@ export const testimonials = [
     name: "Sarah Mitchell",
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&h=60&fit=crop&auto=format",
     rating: 5,
-    review: "Absolutely seamless experience. The car was spotless and the booking process took less than 3 minutes. Will definitely use AutoFlow again for my next trip.",
+    review: "Absolutely seamless experience. The car was spotless and the booking process took less than 3 minutes. Will definitely use BestCarRental again for my next trip.",
     location: "New York, USA",
   },
   {

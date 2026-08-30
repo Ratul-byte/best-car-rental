@@ -4,7 +4,10 @@
 // data in src/data/dashboardData.ts and keep working with the backend off.
 
 const RAW_BASE = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env?.VITE_BACKEND_URL;
-const BACKEND_URL = RAW_BASE || "http://localhost:8787";
+// See src/lib/ai/backendClient.ts for why the default differs between dev and
+// production builds.
+const RAW_DEV = (import.meta as ImportMeta & { env?: Record<string, boolean | undefined> }).env?.DEV;
+const BACKEND_URL = RAW_BASE ?? (RAW_DEV ? "http://localhost:8787" : "");
 
 export interface StatCard {
   label: string;
@@ -80,7 +83,7 @@ export interface AttendanceDay {
 
 async function safeFetch<T>(path: string, params?: Record<string, string | number | undefined>): Promise<T | null> {
   try {
-    const url = new URL(BACKEND_URL + path);
+    const url = new URL(BACKEND_URL + path, window.location.origin);
     if (params) {
       for (const [key, value] of Object.entries(params)) {
         if (value !== undefined && value !== "") url.searchParams.set(key, String(value));

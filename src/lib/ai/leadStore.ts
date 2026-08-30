@@ -5,9 +5,9 @@ import type { Lead } from "./assistantEngine";
 // configures (e.g. a free Zapier / Make.com / Pipedream webhook) — this is the
 // automation/integration hook a real backend would expose via an API route.
 
-const LEADS_KEY = "autoflow_ai_leads";
-const WEBHOOK_KEY = "autoflow_lead_webhook_url";
-export const LEAD_EVENT = "autoflow:new-lead";
+const LEADS_KEY = "bestcarrental_ai_leads";
+const WEBHOOK_KEY = "bestcarrental_lead_webhook_url";
+export const LEAD_EVENT = "bestcarrental:new-lead";
 
 export function getLeads(): Lead[] {
   try {
@@ -55,7 +55,7 @@ function forwardToWebhook(lead: Lead) {
     method: "POST",
     mode: "no-cors",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ source: "AutoFlow AI Assistant", lead }),
+    body: JSON.stringify({ source: "BestCarRental AI Assistant", lead }),
   }).catch(() => {
     /* best-effort automation hook; ignore network failures */
   });

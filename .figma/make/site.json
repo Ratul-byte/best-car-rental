@@ -1,0 +1,10 @@
+{
+  "description": "This web application offers a dynamic admin dashboard for data management and a responsive car rental website, enhancing user experience and operational efficiency.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

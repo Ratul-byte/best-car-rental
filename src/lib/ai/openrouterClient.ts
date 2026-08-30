@@ -18,8 +18,8 @@ export const FREE_MODELS = [
   { id: "qwen/qwen-2.5-72b-instruct:free", label: "Qwen 2.5 72B (free)" },
 ];
 
-const STORAGE_KEY_API = "autoflow_openrouter_key";
-const STORAGE_KEY_MODEL = "autoflow_openrouter_model";
+const STORAGE_KEY_API = "bestcarrental_openrouter_key";
+const STORAGE_KEY_MODEL = "bestcarrental_openrouter_model";
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 
 export function getStoredApiKey(): string {
@@ -80,8 +80,8 @@ export async function callOpenRouter(messages: ChatMessage[], opts?: { signal?: 
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
       // OpenRouter uses these for its free public leaderboard attribution; harmless to include.
-      "HTTP-Referer": typeof window !== "undefined" ? window.location.origin : "https://autoflow.app",
-      "X-Title": "AutoFlow Car Rental Assistant",
+      "HTTP-Referer": typeof window !== "undefined" ? window.location.origin : "https://bestcarrental.app",
+      "X-Title": "BestCarRental Assistant",
     },
     body: JSON.stringify({
       model,

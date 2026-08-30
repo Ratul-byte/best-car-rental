@@ -1,4 +1,4 @@
-// AutoFlow AI backend — a small but real backend service:
+// BestCarRental AI backend — a small but real backend service:
 //   1. Proxies chat requests to OpenRouter (keeps the API key server-side)
 //   2. Persists qualified leads to a real database (lowdb / JSON file)
 //   3. Runs a webhook automation engine: any lead saved is dispatched to every
@@ -14,6 +14,7 @@ import { Low } from "lowdb";
 import { JSONFile } from "lowdb/node";
 import { nanoid } from "nanoid";
 import path from "node:path";
+import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   loadDashboardData,
@@ -27,10 +28,10 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// `dotenv/config`'s auto-load reads .env relative to process.cwd(), which is
-// the repo root when this is run via `npm run server` from there — not this
-// file's own directory. Load server/.env explicitly so it's found either way.
-dotenv.config({ path: path.join(__dirname, ".env") });
+// Load the single .env at the project root (not server/.env) — one file for
+// both the frontend (Vite auto-loads root .env, exposing only VITE_-prefixed
+// keys to the browser bundle) and the backend (everything else, read here).
+dotenv.config({ path: path.join(__dirname, "..", ".env") });
 
 /* ---------------------------------- Database ---------------------------------- */
 
@@ -47,8 +48,25 @@ await db.write();
 const app = express();
 app.use(express.json({ limit: "1mb" }));
 
+// Supports exact origins ("https://myapp.vercel.app") and simple wildcard
+// patterns ("https://*.vercel.app") so Vercel's per-branch preview URLs —
+// which change on every deploy — don't need to be added one by one.
 const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173").split(",").map((o) => o.trim());
-app.use(cors({ origin: allowedOrigins }));
+const originMatchers = allowedOrigins.map((pattern) => {
+  if (!pattern.includes("*")) return pattern;
+  const regex = new RegExp("^" + pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
+  return regex;
+});
+app.use(
+  cors({
+    origin(origin, callback) {
+      // No Origin header (curl, server-to-server, same-origin) — allow.
+      if (!origin) return callback(null, true);
+      const ok = originMatchers.some((m) => (m instanceof RegExp ? m.test(origin) : m === origin));
+      callback(null, ok);
+    },
+  })
+);
 
 const PORT = process.env.PORT || 8787;
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
@@ -166,8 +184,8 @@ app.post("/api/chat", async (req, res) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-        "HTTP-Referer": "https://autoflow.app",
-        "X-Title": "AutoFlow Car Rental Assistant",
+        "HTTP-Referer": "https://bestcarrental.app",
+        "X-Title": "BestCarRental Assistant",
       },
       body: JSON.stringify({ model: OPENROUTER_MODEL, messages, temperature: 0.6, max_tokens: 500 }),
     });
@@ -283,7 +301,7 @@ async function deliverWebhook(webhook, payload) {
     const response = await fetch(webhook.url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ source: "AutoFlow AI Assistant", ...payload }),
+      body: JSON.stringify({ source: "BestCarRental AI Assistant", ...payload }),
     });
     statusCode = response.status;
     status = response.ok ? "delivered" : "failed";
@@ -312,7 +330,22 @@ async function deliverWebhook(webhook, payload) {
 
 /* ---------------------------------- Start ---------------------------------- */
 
+// Optional: serve the built frontend (pnpm build → dist/) from this same
+// process, so the whole app deploys as one service with no CORS to configure.
+// If dist/ doesn't exist (e.g. running only the API in dev), this is skipped
+// and the frontend is expected to be served separately (e.g. `pnpm dev`).
+const distDir = path.join(__dirname, "..", "dist");
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+  // SPA fallback: any non-API GET request resolves to index.html so client-side
+  // routes (react-router's "/" and "/rental") work on a hard refresh or direct link.
+  app.get(/^(?!\/api).*/, (_req, res) => {
+    res.sendFile(path.join(distDir, "index.html"));
+  });
+  console.log("Serving built frontend from dist/ — the app is available at this same URL/port.");
+}
+
 app.listen(PORT, () => {
-  console.log(`AutoFlow AI backend listening on http://localhost:${PORT}`);
+  console.log(`BestCarRental AI backend listening on http://localhost:${PORT}`);
   console.log(OPENROUTER_API_KEY ? "OpenRouter key detected — live AI chat enabled." : "No OPENROUTER_API_KEY set — /api/chat will return 503 until one is added.");
 });

@@ -102,8 +102,8 @@ export default function AIAssistant() {
 
   useEffect(() => {
     const openHandler = () => setOpen(true);
-    window.addEventListener("autoflow:open-assistant", openHandler);
-    return () => window.removeEventListener("autoflow:open-assistant", openHandler);
+    window.addEventListener("bestcarrental:open-assistant", openHandler);
+    return () => window.removeEventListener("bestcarrental:open-assistant", openHandler);
   }, []);
 
   const pushAssistantMessage = (text: string, isFallback: boolean) => {
@@ -155,7 +155,7 @@ export default function AIAssistant() {
       try {
         replyText = await chatViaBackend(history);
       } catch (err) {
-        console.warn("[AutoFlow AI] Backend chat failed, falling back:", err);
+        console.warn("[BestCarRental AI] Backend chat failed, falling back:", err);
       }
     }
 
@@ -166,7 +166,7 @@ export default function AIAssistant() {
         replyText = await callOpenRouter(history, { signal: controller.signal });
       } catch (err) {
         if (err instanceof OpenRouterError) {
-          console.warn("[AutoFlow AI] Falling back to offline assistant:", err.message);
+          console.warn("[BestCarRental AI] Falling back to offline assistant:", err.message);
         }
       }
     }
