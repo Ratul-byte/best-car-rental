@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cars, testimonials, categories, locations } from "../data/carData";
 import AIAssistant from "../components/AIAssistant";
+import { createOrder } from "../lib/dashboard/dashboardClient";
 
 const imgSiteLogo = "/assets/f93be.png";
 
@@ -196,8 +197,28 @@ function SiteHeader() {
 
 /* ---------------------------------- Car Card ---------------------------------- */
 
-function CarCard({ car, featured = false }: { car: (typeof cars)[0]; featured?: boolean }) {
+function CarCard({
+  car,
+  featured = false,
+  onRent,
+}: {
+  car: (typeof cars)[0];
+  featured?: boolean;
+  onRent: (car: (typeof cars)[0]) => Promise<boolean>;
+}) {
   const [liked, setLiked] = useState(false);
+  const [bookingState, setBookingState] = useState<"idle" | "booking" | "booked">("idle");
+
+  const handleRentClick = async () => {
+    if (bookingState !== "idle") return;
+    setBookingState("booking");
+    const ok = await onRent(car);
+    setBookingState(ok ? "booked" : "idle");
+    if (ok) {
+      window.setTimeout(() => setBookingState("idle"), 2500);
+    }
+  };
+
   return (
     <div
       className={`bg-white rounded-2xl overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 group ${
@@ -260,8 +281,27 @@ function CarCard({ car, featured = false }: { car: (typeof cars)[0]; featured?: 
             <span className="text-xl font-bold text-[#1A202C]">${car.pricePerDay}</span>
             <span className="text-[#90A3BF] text-xs">/day</span>
           </div>
-          <button className="bg-[#3563E9] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-[#2d56d1] active:scale-95 transition-all">
-            Rent Now
+          <button
+            onClick={handleRentClick}
+            disabled={bookingState !== "idle"}
+            className={`text-sm font-semibold px-4 py-2 rounded-lg active:scale-95 transition-all flex items-center gap-1.5 ${
+              bookingState === "booked"
+                ? "bg-[#28c76f] text-white"
+                : "bg-[#3563E9] text-white hover:bg-[#2d56d1] disabled:opacity-70"
+            }`}
+          >
+            {bookingState === "booking" && (
+              <svg className="animate-spin" viewBox="0 0 16 16" width="13" height="13" fill="none">
+                <circle cx="8" cy="8" r="6" stroke="white" strokeWidth="2" strokeOpacity="0.3" />
+                <path d="M14 8a6 6 0 00-6-6" stroke="white" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            )}
+            {bookingState === "booked" && (
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                <path d="M3 8.5l3.5 3.5L13 5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+            {bookingState === "booked" ? "Booked!" : bookingState === "booking" ? "Booking..." : "Rent Now"}
           </button>
         </div>
       </div>
@@ -332,9 +372,41 @@ export default function CarRental() {
     window.setTimeout(() => setSearchNotice(""), 4000);
   };
 
+  const [rentNotice, setRentNotice] = useState("");
+
+  const handleRent = async (car: (typeof cars)[0]) => {
+    const days =
+      pickupDate && dropoffDate
+        ? Math.max(1, Math.round((new Date(dropoffDate).getTime() - new Date(pickupDate).getTime()) / 86400000))
+        : 1;
+    const rawLocation = pickupLocation || dropoffLocation;
+    const country = rawLocation ? rawLocation.split(",").pop()?.trim() : undefined;
+
+    const order = await createOrder({
+      carName: car.name,
+      pricePerDay: car.pricePerDay,
+      days,
+      country,
+    });
+
+    if (order) {
+      setRentNotice(`🎉 ${car.name} booked for ${days} day${days > 1 ? "s" : ""} — $${order.amount.toFixed(2)} total. Reflected on the admin dashboard instantly.`);
+    } else {
+      setRentNotice(`${car.name} booked! (Backend offline — this booking isn't recorded on the dashboard until the server is running.)`);
+    }
+    window.setTimeout(() => setRentNotice(""), 5000);
+    return true;
+  };
+
   return (
     <div className="bg-white font-['Plus_Jakarta_Sans'] min-h-screen">
       <SiteHeader />
+
+      {rentNotice && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#1A202C] text-white text-sm font-medium px-5 py-3 rounded-xl shadow-2xl max-w-[90vw] text-center animate-[fadeInUp_0.3s_ease]">
+          {rentNotice}
+        </div>
+      )}
 
       {/* Hero */}
       <section id="home" className="relative bg-[#0F172A] overflow-hidden scroll-mt-[124px]">
@@ -625,7 +697,7 @@ export default function CarRental() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {visibleCars.map((car, i) => (
-                <CarCard key={car.id} car={car} featured={activeTab === "Popular" && i === 0} />
+                <CarCard key={car.id} car={car} featured={activeTab === "Popular" && i === 0} onRent={handleRent} />
               ))}
             </div>
           )}

@@ -1,0 +1,18 @@
+{
+  "leads": [
+    {
+      "id": "Epjs_e2QJa",
+      "name": "Roe",
+      "email": "ro@gmail.com",
+      "phone": null,
+      "budgetPerDay": null,
+      "passengers": 3,
+      "tripType": "Leisure trip",
+      "interestedCarId": null,
+      "source": "ai-assistant",
+      "createdAt": "2026-08-30T14:19:26.943Z"
+    }
+  ],
+  "webhooks": [],
+  "deliveries": []
+}

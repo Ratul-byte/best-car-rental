@@ -112,14 +112,22 @@ export function extractLeadFragments(text: string): Partial<Lead> {
     if (budget) fragment.budgetPerDay = parseInt(budget[1], 10);
   }
 
-  if (/name is|i'?m |call me/i.test(text)) {
-    const m = text.match(/(?:name is|i'?m|call me)\s+([A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+)?)/);
-    if (m) fragment.name = m[1];
+  if (/name is|i'?m |im |call me|name\s*[:\-]|this is/i.test(text)) {
+    const m = text.match(
+      /(?:name is|i'?m|im|call me|name\s*[:\-]|this is)\s+([A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+)?)/i
+    );
+    if (m) fragment.name = m[1].replace(/^./, (c) => c.toUpperCase());
   }
 
   const tripKeywords: Record<string, string> = {
+    leisure: "Leisure trip",
+    vacation: "Leisure trip",
+    holiday: "Leisure trip",
+    sightseeing: "Leisure trip",
+    tourism: "Leisure trip",
     weekend: "Weekend getaway",
     business: "Business trip",
+    work: "Business trip",
     family: "Family trip",
     airport: "Airport transfer",
     wedding: "Special event",

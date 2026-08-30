@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   AreaChart,
   Area,
@@ -32,6 +32,19 @@ import {
   employeeAttendanceData,
   sidebarMenu,
 } from "../data/dashboardData";
+import AiLeadsPanel from "../components/AiLeadsPanel";
+import {
+  fetchDashboardSummary,
+  fetchDashboardTransactions,
+  fetchSalesAnalytics,
+  fetchEmployeeAttendance,
+  subscribeToDashboardOrders,
+  type DashboardSummary,
+  type DashboardTransaction,
+  type SalesAnalytics,
+  type AttendanceDay,
+  type DashboardOrder,
+} from "../lib/dashboard/dashboardClient";
 
 const assetPathPrefix = "/assets";
 const imgLogo = `${assetPathPrefix}/f93be.png`;
@@ -100,6 +113,16 @@ function MenuIcon({ name, active }: { name: string; active?: boolean }) {
         <rect x="9" y="1" width="6" height="6" rx="1" fill={color} />
         <rect x="1" y="9" width="6" height="6" rx="1" fill={color} />
         <rect x="9" y="9" width="6" height="6" rx="1" fill={color} />
+      </svg>
+    ),
+    robot: (
+      <svg viewBox="0 0 16 16" fill="none" width="16" height="16">
+        <rect x="3" y="6" width="10" height="7" rx="2" stroke={color} strokeWidth="1.5" />
+        <path d="M8 6V3.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="8" cy="2.5" r="1" fill={color} />
+        <circle cx="6" cy="9.5" r="1" fill={color} />
+        <circle cx="10" cy="9.5" r="1" fill={color} />
+        <path d="M1 8.5v2M15 8.5v2" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
     default: (
@@ -283,14 +306,112 @@ export default function Dashboard() {
   const [activeItem, setActiveItem] = useState("Dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-  const [dateFilter, setDateFilter] = useState("25 Jan 2026 - 27 Jan 2026");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedYear, setSelectedYear] = useState<number | undefined>(undefined);
 
-  const filteredTransactions = recentTransactions.filter(
-    (t) =>
-      t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.status.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Live data from the backend (server/dashboard.js), each falling back to the
+  // static demo arrays in dashboardData.ts whenever the backend is unreachable
+  // or hasn't returned yet, so the page never shows a blank state.
+  const [summary, setSummary] = useState<DashboardSummary | null>(null);
+  const [transactions, setTransactions] = useState<DashboardTransaction[] | null>(null);
+  const [analytics, setAnalytics] = useState<SalesAnalytics | null>(null);
+  const [attendance, setAttendance] = useState<AttendanceDay[] | null>(null);
+  const [loadingSummary, setLoadingSummary] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoadingSummary(true);
+    fetchDashboardSummary(fromDate || undefined, toDate || undefined).then((data) => {
+      if (!cancelled) {
+        setSummary(data);
+        setLoadingSummary(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [fromDate, toDate]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchDashboardTransactions({ search: searchQuery || undefined, from: fromDate || undefined, to: toDate || undefined, limit: 20 }).then((data) => {
+      if (!cancelled) setTransactions(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [searchQuery, fromDate, toDate]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchSalesAnalytics(selectedYear).then((data) => {
+      if (!cancelled && data) {
+        setAnalytics(data);
+        if (selectedYear === undefined) setSelectedYear(data.year);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedYear]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchEmployeeAttendance().then((data) => {
+      if (!cancelled) setAttendance(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Real-time: an open connection to the backend's event stream. The instant any
+  // booking happens anywhere (rental site, POS, etc.), every widget on this page
+  // refetches using whatever filters/year/search are currently selected — so a
+  // new rental shows up immediately without a manual refresh, and it's reflected
+  // correctly whether or not it falls inside the active date range or chart year.
+  const [liveOrderNotice, setLiveOrderNotice] = useState<DashboardOrder | null>(null);
+  const [liveConnected, setLiveConnected] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = subscribeToDashboardOrders((order) => {
+      setLiveConnected(true);
+      setLiveOrderNotice(order);
+      window.setTimeout(() => setLiveOrderNotice((cur) => (cur?.id === order.id ? null : cur)), 6000);
+
+      fetchDashboardSummary(fromDate || undefined, toDate || undefined).then((data) => data && setSummary(data));
+      fetchDashboardTransactions({ search: searchQuery || undefined, from: fromDate || undefined, to: toDate || undefined, limit: 20 }).then(
+        (data) => data && setTransactions(data)
+      );
+      fetchSalesAnalytics(selectedYear).then((data) => data && setAnalytics(data));
+      fetchEmployeeAttendance().then((data) => data && setAttendance(data));
+    });
+    return unsubscribe;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fromDate, toDate, searchQuery, selectedYear]);
+
+  // Resolved values: backend data when available, static demo data otherwise.
+  const stats = summary?.stats ?? statsData;
+  const bestSellersList = summary?.bestSellers ?? bestSellers;
+  const salesByCountryList = summary?.salesByCountry ?? salesByCountryData;
+  const orderStatusList = summary?.orderStatus ?? orderStatusData;
+  const revenueExpenseList = summary?.revenueExpense ?? revenueExpenseData;
+  const inventoryList = summary?.inventoryByCategory ?? inventoryByCategoryData;
+  const salesAnalyticsList = analytics?.data ?? salesAnalyticsData;
+  const availableYears = analytics?.years ?? [];
+  const attendanceList = attendance ?? employeeAttendanceData;
+
+  // When the backend is offline, transactions falls back to filtering the
+  // static demo list client-side so search still works in demo mode.
+  const filteredTransactions =
+    transactions ??
+    recentTransactions.filter(
+      (t) =>
+        t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        t.status.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
   const toggleSidebar = () => {
     // On small screens, toggle the off-canvas drawer. On lg+ screens, collapse/expand.
@@ -303,6 +424,14 @@ export default function Dashboard() {
 
   return (
     <div className="flex h-full bg-[#fbfbfb] font-['Nunito_Sans']" style={{ minHeight: "calc(100vh - 48px)" }}>
+      {/* Live booking toast */}
+      {liveOrderNotice && (
+        <div className="fixed top-[58px] left-1/2 -translate-x-1/2 z-[60] bg-[#28c76f] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 animate-[fadeInUp_0.3s_ease]">
+          <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+          New booking: {liveOrderNotice.carName} — ${liveOrderNotice.amount.toFixed(2)} ({liveOrderNotice.status})
+        </div>
+      )}
+
       {/* Mobile overlay */}
       {mobileSidebarOpen && (
         <div
@@ -396,6 +525,15 @@ export default function Dashboard() {
           </div>
 
           <div className="hidden md:flex items-center gap-2">
+            {liveConnected && (
+              <span
+                className="flex items-center gap-1.5 text-[11px] font-semibold text-[#28c76f] bg-[#28c76f]/10 px-2.5 py-1.5 rounded-lg"
+                title="Live connection to backend — new bookings appear instantly"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[#28c76f] animate-pulse" />
+                Live
+              </span>
+            )}
             <select
               className="text-xs sm:text-sm border border-[#e6eaed] rounded-lg px-2.5 py-1.5 outline-none cursor-pointer text-[#5B6670] font-semibold"
               defaultValue="Coming Soon"
@@ -461,6 +599,10 @@ export default function Dashboard() {
 
         {/* Content */}
         <main className="flex-1 overflow-y-auto p-3 sm:p-5 flex flex-col gap-4 sm:gap-5">
+          {activeItem === "AI Leads & Automation" ? (
+            <AiLeadsPanel />
+          ) : (
+            <>
           {/* Welcome Banner */}
           <div className="bg-[#FF9F43] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative overflow-hidden">
             <div>
@@ -469,14 +611,37 @@ export default function Dashboard() {
               <p className="text-white/80 text-xs mt-1 font-['Nunito']">{"Here's what's happening with your store today"}</p>
             </div>
             <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-              <div className="flex flex-col items-start sm:items-end gap-1">
-                <span className="text-white/80 text-xs">{dateFilter}</span>
-                <button
-                  onClick={() => setDateFilter(`${new Date().toDateString()}`)}
-                  className="bg-white/20 text-white text-xs px-3 py-1 rounded-lg hover:bg-white/30 transition-colors"
-                >
-                  Filter Date
-                </button>
+              <div className="flex flex-col items-start sm:items-end gap-1.5">
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="date"
+                    value={fromDate}
+                    onChange={(e) => setFromDate(e.target.value)}
+                    className="bg-white/20 text-white text-xs px-2 py-1 rounded-lg outline-none [color-scheme:dark] placeholder:text-white/70"
+                  />
+                  <span className="text-white/70 text-xs">to</span>
+                  <input
+                    type="date"
+                    value={toDate}
+                    onChange={(e) => setToDate(e.target.value)}
+                    className="bg-white/20 text-white text-xs px-2 py-1 rounded-lg outline-none [color-scheme:dark] placeholder:text-white/70"
+                  />
+                  {(fromDate || toDate) && (
+                    <button
+                      onClick={() => {
+                        setFromDate("");
+                        setToDate("");
+                      }}
+                      className="text-white/80 text-xs px-2 py-1 rounded-lg hover:bg-white/20 transition-colors"
+                      title="Clear date filter"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+                <span className="text-white/70 text-[11px]">
+                  {fromDate || toDate ? "Filtered range" : "Showing all-time totals"}
+                </span>
               </div>
               <img src={imgImage} alt="Welcome illustration" className="h-14 sm:h-16 object-contain opacity-90" />
             </div>
@@ -484,10 +649,10 @@ export default function Dashboard() {
 
           {/* Stats Row */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-            {statsData.map((stat, i) => (
+            {stats.map((stat, i) => (
               <div
                 key={i}
-                className={`${stat.color} rounded-xl p-4 flex items-center gap-4 shadow-[0_4px_60px_rgba(231,231,231,0.47)]`}
+                className={`${stat.color} rounded-xl p-4 flex items-center gap-4 shadow-[0_4px_60px_rgba(231,231,231,0.47)] ${loadingSummary ? "opacity-60" : ""} transition-opacity`}
               >
                 <div className="flex-1">
                   <p className={`text-xs ${stat.textColor} opacity-70 font-['Nunito']`}>{stat.label}</p>
@@ -536,15 +701,15 @@ export default function Dashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  {bestSellers.map((item, i) => (
+                  {bestSellersList.map((item, i) => (
                     <tr key={item.id} className="border-b border-[#f9f9f9] hover:bg-[#fafafa] transition-colors">
                       <td className="py-2">
                         <div className="flex items-center gap-2">
                           <img
-                            src={productImages[i] || item.img}
+                            src={item.img || productImages[i]}
                             alt={item.name}
                             className="w-10 h-8 rounded object-cover bg-gray-100"
-                            onError={(e) => { (e.target as HTMLImageElement).src = item.img; }}
+                            onError={(e) => { (e.target as HTMLImageElement).src = productImages[i] || item.img; }}
                           />
                           <div>
                             <p className="font-semibold text-[#212b36] font-['Nunito'] text-xs">{item.name}</p>
@@ -584,14 +749,15 @@ export default function Dashboard() {
                         <td className="py-2">
                           <div className="flex items-center gap-2">
                             <img
-                              src={imgTransactionImage}
+                              src={t.img || imgTransactionImage}
                               alt={t.name}
                               className="w-8 h-8 rounded object-cover bg-gray-100"
+                              onError={(e) => { (e.target as HTMLImageElement).src = imgTransactionImage; }}
                             />
                             <div>
                               <p className="font-semibold text-[#212b36]">{t.name}</p>
                               <p className="text-[#919eab] text-[10px]">{t.orderId.split("\n")[0]}</p>
-                              <p className="text-[#919eab] text-[10px]">{t.orderId.split("\n")[1]}</p>
+                              <p className="text-[#919eab] text-[10px]">{t.date}</p>
                             </div>
                           </div>
                         </td>
@@ -618,11 +784,14 @@ export default function Dashboard() {
                 <div className="flex items-center gap-2">
                   <select
                     className="text-xs border border-[#e6eaed] rounded-lg px-2 py-1.5 outline-none cursor-pointer"
-                    defaultValue="2026"
+                    value={selectedYear ?? analytics?.year ?? ""}
+                    onChange={(e) => setSelectedYear(Number(e.target.value))}
                   >
-                    <option value="2026">2026</option>
-                    <option value="2025">2025</option>
-                    <option value="2024">2024</option>
+                    {(availableYears.length ? availableYears : [2026, 2025, 2024]).map((y) => (
+                      <option key={y} value={y}>
+                        {y}
+                      </option>
+                    ))}
                   </select>
                   <button className="p-1.5 rounded hover:bg-gray-50 transition-colors">
                     <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
@@ -632,7 +801,7 @@ export default function Dashboard() {
                 </div>
               </div>
               <ResponsiveContainer width="100%" height={220}>
-                <AreaChart data={salesAnalyticsData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+                <AreaChart data={salesAnalyticsList} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="salesGrad" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#FF9F43" stopOpacity={0.3} />
@@ -667,7 +836,7 @@ export default function Dashboard() {
               </div>
               <WorldMap />
               <div className="mt-3 flex flex-col gap-2">
-                {salesByCountryData.map((item) => (
+                {salesByCountryList.map((item) => (
                   <div key={item.country} className="flex items-center gap-2">
                     <div className="flex-1">
                       <div className="flex justify-between text-xs mb-0.5">
@@ -699,7 +868,7 @@ export default function Dashboard() {
                 <span className="text-[10px] font-semibold text-[#5B6670] bg-gray-50 px-2 py-1 rounded">Finance</span>
               </div>
               <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={revenueExpenseData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+                <BarChart data={revenueExpenseList} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
                   <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
@@ -723,14 +892,14 @@ export default function Dashboard() {
               <ResponsiveContainer width="100%" height={200}>
                 <PieChart>
                   <Pie
-                    data={orderStatusData}
+                    data={orderStatusList}
                     dataKey="value"
                     nameKey="name"
                     innerRadius={45}
                     outerRadius={70}
                     paddingAngle={3}
                   >
-                    {orderStatusData.map((entry) => (
+                    {orderStatusList.map((entry) => (
                       <Cell key={entry.name} fill={entry.color} />
                     ))}
                   </Pie>
@@ -750,7 +919,7 @@ export default function Dashboard() {
                 <span className="text-[10px] font-semibold text-[#5B6670] bg-gray-50 px-2 py-1 rounded">Inventory</span>
               </div>
               <ResponsiveContainer width="100%" height={200}>
-                <BarChart layout="vertical" data={inventoryByCategoryData} margin={{ top: 5, right: 15, left: 5, bottom: 0 }}>
+                <BarChart layout="vertical" data={inventoryList} margin={{ top: 5, right: 15, left: 5, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" horizontal={false} />
                   <XAxis type="number" tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
                   <YAxis
@@ -775,7 +944,7 @@ export default function Dashboard() {
               <span className="text-[10px] font-semibold text-[#5B6670] bg-gray-50 px-2 py-1 rounded">HRM</span>
             </div>
             <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={employeeAttendanceData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+              <BarChart data={attendanceList} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
                 <XAxis dataKey="day" tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: "#9ca3af" }} axisLine={false} tickLine={false} />
@@ -789,6 +958,8 @@ export default function Dashboard() {
               </BarChart>
             </ResponsiveContainer>
           </div>
+            </>
+          )}
         </main>
 
         {/* Footer */}

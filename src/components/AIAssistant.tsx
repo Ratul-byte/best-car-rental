@@ -19,6 +19,7 @@ import {
   type Lead,
 } from "../lib/ai/assistantEngine";
 import { getWebhookUrl, isQualified, mergeLead, saveLead, setWebhookUrl } from "../lib/ai/leadStore";
+import { checkBackendHealth, chatViaBackend, saveLeadViaBackend, type HealthStatus } from "../lib/ai/backendClient";
 
 interface DisplayMessage {
   id: string;
@@ -73,9 +74,20 @@ export default function AIAssistant() {
   const [model, setModel] = useState(getStoredModel());
   const [webhookInput, setWebhookInput] = useState(getWebhookUrl());
   const [unread, setUnread] = useState(0);
+  const [backendStatus, setBackendStatus] = useState<HealthStatus | null | "checking">("checking");
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    checkBackendHealth().then((status) => {
+      if (!cancelled) setBackendStatus(status);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -100,17 +112,26 @@ export default function AIAssistant() {
     if (!open) setUnread((u) => u + 1);
   };
 
-  const handleLeadCapture = (userText: string, assistantText: string) => {
-    const fragments = { ...extractLeadFragments(userText), ...extractLeadFragments(assistantText) };
+  const handleLeadCapture = async (userText: string) => {
+    // Only extract from what the visitor actually typed — never from the AI's own
+    // reply text, which can mention unrelated keywords (e.g. a car recommended
+    // "for business trips") and would otherwise silently overwrite a correct answer.
+    const fragments = extractLeadFragments(userText);
     if (Object.keys(fragments).length === 0) return;
-    setLead((prev) => {
-      const merged = mergeLead(prev, fragments);
-      if (isQualified(merged) && !leadSaved) {
+    const merged = mergeLead(lead, fragments);
+    setLead(merged);
+    if (isQualified(merged) && !leadSaved) {
+      setLeadSaved(true);
+      if (backendStatus && backendStatus !== "checking") {
+        try {
+          await saveLeadViaBackend(merged);
+        } catch {
+          saveLead(merged); // backend went away mid-conversation — fall back locally
+        }
+      } else {
         saveLead(merged);
-        setLeadSaved(true);
       }
-      return merged;
-    });
+    }
   };
 
   const send = async (rawText?: string) => {
@@ -126,28 +147,37 @@ export default function AIAssistant() {
       { role: "user", content: text },
     ];
 
-    let replyText: string;
+    const backendReady = Boolean(backendStatus && backendStatus !== "checking" && backendStatus.hasOpenRouterKey);
+    let replyText: string | null = null;
     let usedFallback = false;
 
-    if (hasApiKey()) {
+    if (backendReady) {
+      try {
+        replyText = await chatViaBackend(history);
+      } catch (err) {
+        console.warn("[AutoFlow AI] Backend chat failed, falling back:", err);
+      }
+    }
+
+    if (replyText === null && hasApiKey()) {
       const controller = new AbortController();
       abortRef.current = controller;
       try {
         replyText = await callOpenRouter(history, { signal: controller.signal });
       } catch (err) {
-        usedFallback = true;
-        replyText = offlineAssistantReply(history, lead);
         if (err instanceof OpenRouterError) {
           console.warn("[AutoFlow AI] Falling back to offline assistant:", err.message);
         }
       }
-    } else {
+    }
+
+    if (replyText === null) {
       usedFallback = true;
       replyText = offlineAssistantReply(history, lead);
     }
 
     pushAssistantMessage(replyText, usedFallback);
-    handleLeadCapture(text, replyText);
+    await handleLeadCapture(text);
     setLoading(false);
   };
 
@@ -210,8 +240,20 @@ export default function AIAssistant() {
             <div className="min-w-0 flex-1">
               <p className="text-white font-bold text-sm">Ava · AI Rental Advisor</p>
               <p className="text-[#90A3BF] text-[11px] flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full ${hasApiKey() ? "bg-[#28c76f]" : "bg-[#FBBC05]"}`} />
-                {hasApiKey() ? "AI-powered · OpenRouter" : "Offline advisor mode"}
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    backendStatus && backendStatus !== "checking" && backendStatus.hasOpenRouterKey
+                      ? "bg-[#28c76f]"
+                      : hasApiKey()
+                      ? "bg-[#3563E9]"
+                      : "bg-[#FBBC05]"
+                  }`}
+                />
+                {backendStatus && backendStatus !== "checking" && backendStatus.hasOpenRouterKey
+                  ? "AI-powered · Backend + DB"
+                  : hasApiKey()
+                  ? "AI-powered · Direct OpenRouter"
+                  : "Offline advisor mode"}
               </p>
             </div>
             <button
@@ -233,6 +275,24 @@ export default function AIAssistant() {
 
           {settingsOpen ? (
             <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-[#f9fafb]">
+              <div
+                className={`rounded-lg px-3 py-2 text-xs font-medium flex items-center gap-2 ${
+                  backendStatus && backendStatus !== "checking"
+                    ? "bg-[#28c76f]/10 text-[#1a7a4a]"
+                    : "bg-[#FBBC05]/10 text-[#8a6d00]"
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                    backendStatus && backendStatus !== "checking" ? "bg-[#28c76f]" : "bg-[#FBBC05]"
+                  }`}
+                />
+                {backendStatus === "checking"
+                  ? "Checking backend service…"
+                  : backendStatus
+                  ? `Backend connected — ${backendStatus.leadCount} leads, ${backendStatus.webhookCount} webhooks in DB`
+                  : "Backend not running — using client-side mode. See /server in the project to enable the DB + automation engine."}
+              </div>
               <p className="text-xs text-[#5B6670] leading-relaxed">
                 Connect a free OpenRouter API key for live AI responses. Without one, Ava runs on a built-in offline
                 advisor so the assistant always works.
@@ -270,7 +330,7 @@ export default function AIAssistant() {
                 </select>
               </label>
               <label className="text-xs font-semibold text-[#1A202C]">
-                Lead webhook URL (optional)
+                Fallback webhook URL (used only if backend is offline)
                 <input
                   type="url"
                   value={webhookInput}
@@ -280,8 +340,10 @@ export default function AIAssistant() {
                 />
               </label>
               <p className="text-[11px] text-[#90A3BF] leading-relaxed">
-                Qualified leads (name/email + budget or trip type) are saved locally and, if a webhook is set, forwarded
-                there automatically — wire it to Zapier, Make, or Pipedream for free automated follow-ups.
+                Qualified leads (name/email + budget or trip type) are saved automatically — to the backend database
+                when it's running, or to this browser otherwise. When the backend is connected, manage webhooks and
+                view delivery logs in the <span className="text-[#3563E9] font-semibold">AI Leads &amp; Automation</span> section
+                of the Admin Dashboard instead.
               </p>
               <div className="flex gap-2 mt-1">
                 <button

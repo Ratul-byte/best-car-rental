@@ -34,6 +34,7 @@ export const recentTransactions = [
   {
     id: "T-001",
     name: "Range Rover",
+    img: "",
     orderId: "#INV-000001\nMDGH7T5",
     payment: "Mastercard",
     paymentLast4: "1234",
@@ -44,6 +45,7 @@ export const recentTransactions = [
   {
     id: "T-002",
     name: "Audi Q8",
+    img: "",
     orderId: "#INV-000002\nMDGH7T6",
     payment: "Visa",
     paymentLast4: "5678",
@@ -54,6 +56,7 @@ export const recentTransactions = [
   {
     id: "T-003",
     name: "Toyota Corolla",
+    img: "",
     orderId: "#INV-000003\nMDGH7T7",
     payment: "PayPal",
     paymentLast4: "",
@@ -64,6 +67,7 @@ export const recentTransactions = [
   {
     id: "T-004",
     name: "Toyota Corolla",
+    img: "",
     orderId: "#INV-000004\nMDGH7T8",
     payment: "Stripe",
     paymentLast4: "9012",
@@ -74,6 +78,7 @@ export const recentTransactions = [
   {
     id: "T-005",
     name: "Range Rover",
+    img: "",
     orderId: "#INV-000005\nMDGH7T9",
     payment: "Mastercard",
     paymentLast4: "3456",
@@ -142,6 +147,7 @@ export const sidebarMenu = [
     section: "Main",
     items: [
       { label: "Dashboard", icon: "grid", active: true },
+      { label: "AI Leads & Automation", icon: "robot" },
       { label: "Super Admin", icon: "user-edit" },
     ],
   },

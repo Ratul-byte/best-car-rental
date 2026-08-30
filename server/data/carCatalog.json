@@ -1,0 +1,18 @@
+[
+  { "name": "Range Rover Sport", "category": "SUV", "pricePerDay": 120, "img": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=400&h=220&fit=crop&auto=format" },
+  { "name": "BMW 5 Series", "category": "Sedan", "pricePerDay": 95, "img": "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Tesla Model 3", "category": "Electric", "pricePerDay": 85, "img": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Toyota Camry", "category": "Sedan", "pricePerDay": 55, "img": "https://images.unsplash.com/photo-1550355291-bbee04a92027?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Porsche 911", "category": "Sports", "pricePerDay": 250, "img": "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Honda CR-V", "category": "SUV", "pricePerDay": 65, "img": "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Mercedes C-Class", "category": "Luxury", "pricePerDay": 110, "img": "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Ford Mustang", "category": "Sports", "pricePerDay": 130, "img": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Audi Q7", "category": "SUV", "pricePerDay": 105, "img": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Volkswagen Golf", "category": "Compact", "pricePerDay": 42, "img": "https://images.unsplash.com/photo-1471479917193-f00955256257?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Lamborghini Huracan", "category": "Sports", "pricePerDay": 480, "img": "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Kia Picanto", "category": "Compact", "pricePerDay": 32, "img": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Jaguar F-Pace", "category": "Luxury", "pricePerDay": 145, "img": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Hyundai Ioniq 5", "category": "Electric", "pricePerDay": 78, "img": "https://images.unsplash.com/photo-1617788138017-80ad40651399?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Mazda CX-5", "category": "SUV", "pricePerDay": 62, "img": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=400&h=220&fit=crop&auto=format" },
+  { "name": "Honda Civic", "category": "Sedan", "pricePerDay": 48, "img": "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=400&h=220&fit=crop&auto=format" }
+]
