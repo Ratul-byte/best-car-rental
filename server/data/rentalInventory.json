@@ -125,7 +125,15 @@
     "city": "New York, USA",
     "region": "Manhattan",
     "available": true,
-    "bookings": []
+    "bookings": [
+      {
+        "bookingId": "U6sRhTATqg",
+        "pickupAt": "2026-09-10T10:00",
+        "dropoffAt": "2026-09-10T17:00",
+        "dropoffCity": "New York, USA",
+        "dropoffRegion": "Queens"
+      }
+    ]
   },
   {
     "id": "new-york-2-1",

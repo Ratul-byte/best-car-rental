@@ -109,12 +109,28 @@ function updateSearchDraft(text: string, current: SearchDraft): SearchDraft | nu
     else if (next.pickupRegion && regions[0] !== next.pickupRegion) next.dropoffRegion = regions[0];
   }
 
+  // Assign mentioned dates to whichever slot(s) are still missing, in order.
+  // A message can supply just one date (e.g. answering "what is your drop-off
+  // date?" with only "2026-09-12") — that single value must still fill the
+  // next empty slot rather than being dropped because it landed in dates[0]
+  // while pickupDate was already set.
   const dates = datesMentionedIn(text);
-  if (dates[0] && !next.pickupDate) next.pickupDate = dates[0];
-  if (dates[1] && !next.dropoffDate) next.dropoffDate = dates[1];
+  const dateSlots: Array<"pickupDate" | "dropoffDate"> = [];
+  if (!next.pickupDate) dateSlots.push("pickupDate");
+  if (!next.dropoffDate) dateSlots.push("dropoffDate");
+  dates.forEach((date, i) => {
+    const slot = dateSlots[i];
+    if (slot) next[slot] = date;
+  });
+
   const times = timesMentionedIn(text);
-  if (times[0] && !next.pickupTime) next.pickupTime = times[0];
-  if (times[1] && !next.dropoffTime) next.dropoffTime = times[1];
+  const timeSlots: Array<"pickupTime" | "dropoffTime"> = [];
+  if (!next.pickupTime) timeSlots.push("pickupTime");
+  if (!next.dropoffTime) timeSlots.push("dropoffTime");
+  times.forEach((time, i) => {
+    const slot = timeSlots[i];
+    if (slot) next[slot] = time;
+  });
   return next;
 }
 
