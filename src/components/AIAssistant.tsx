@@ -24,7 +24,8 @@ import {
 } from "../lib/ai/assistantEngine";
 import { getWebhookUrl, isQualified, mergeLead, saveLead, setWebhookUrl } from "../lib/ai/leadStore";
 import { checkBackendHealth, chatViaBackend, saveLeadViaBackend, type HealthStatus } from "../lib/ai/backendClient";
-import { configuredRentalLocations, searchRentals, type RentalSearch, type RentalSearchResult } from "../lib/rentalClient";
+import { bookRental, configuredRentalLocations, searchRentals, type RentalSearch, type RentalSearchResult } from "../lib/rentalClient";
+import { createOrder } from "../lib/dashboard/dashboardClient";
 
 interface DisplayMessage {
   id: string;
@@ -273,7 +274,7 @@ export default function AIAssistant() {
     // valuable input the assistant collects — not just what regexes can parse out
     // of free text — ends up on the lead.
     const fragments = { ...extractLeadFragments(userText), ...extra };
-    if (Object.keys(fragments).length === 0) return;
+    if (Object.keys(fragments).length === 0) return lead;
     const merged = mergeLead(lead, fragments);
     setLead(merged);
     if (isQualified(merged) && !leadSaved) {
@@ -288,6 +289,51 @@ export default function AIAssistant() {
         saveLead(merged);
       }
     }
+    return merged;
+  };
+
+  /**
+   * Books the car directly instead of asking the visitor to click "Rent Now"
+   * themselves — used once the assistant has everything it needs (a complete
+   * pick-up/drop-off search, a chosen car available in it, and enough visitor
+   * details to file a lead). Mirrors the manual booking flow in CarRental.tsx:
+   * reserve the car, log the order on the admin dashboard, and file/refresh the
+   * lead with the booking details so it shows up in the AI Leads tab.
+   */
+  const tryAutoBook = async (
+    car: Car,
+    search: RentalSearch,
+    userText: string,
+    currentLead: Lead
+  ): Promise<string | null> => {
+    // Require at least a name or email before booking on the visitor's behalf —
+    // otherwise there's no one to attach the reservation and lead record to.
+    if (!currentLead.name && !currentLead.email) return null;
+
+    let booking;
+    try {
+      booking = await bookRental({ ...search, carName: car.name });
+    } catch (err) {
+      return err instanceof Error
+        ? `I tried to book the ${car.name} but couldn't: ${err.message}`
+        : `I tried to book the ${car.name}, but it's no longer available for that time.`;
+    }
+
+    const days = Math.max(
+      1,
+      Math.round((new Date(booking.dropoffAt).getTime() - new Date(booking.pickupAt).getTime()) / 86400000)
+    );
+    const country = search.pickupCity.split(",").pop()?.trim();
+    const order = await createOrder({ carName: car.name, pricePerDay: car.pricePerDay, days, country });
+
+    await handleLeadCapture(userText, {
+      ...search,
+      carModel: car.name,
+      interestedCarId: car.id,
+    });
+
+    const totalNote = order ? ` — $${order.amount.toFixed(2)} total, added to the admin dashboard.` : "";
+    return `🎉 Booked! Your ${car.name} is reserved from ${booking.pickupAt.replace("T", " ")} to ${booking.dropoffAt.replace("T", " ")} in ${booking.pickup.region}, ${booking.pickup.city}${totalNote} Your details have been saved for our team — anything else I can help with?`;
   };
 
   const send = async (rawText?: string) => {
@@ -305,6 +351,29 @@ export default function AIAssistant() {
     const knownLocationFields = lastSearchResult ? rentalSearchToLeadFields(lastSearchResult) : undefined;
     const chosenCarThisTurn = resolveChosenCar(text, rentalContext, lastMentionedCarName);
     const carFields = chosenCarThisTurn ? { carModel: chosenCarThisTurn.name } : undefined;
+
+    // If the visitor is showing clear booking intent ("I'll take it", "book the
+    // Tesla", etc.) and we already have a completed pick-up/drop-off search plus
+    // a car confirmed available in it, book it automatically instead of telling
+    // them to go click "Rent Now" themselves.
+    const isBookingIntent = /\b(take|choose|want|book|reserve|rent|pick|go with|have it)\b/i.test(text);
+    if (isBookingIntent && chosenCarThisTurn && lastSearchResult && searchDraft && hasCompleteSearchDraft(searchDraft)) {
+      const leadAfterThisTurn = await handleLeadCapture(text, { ...knownLocationFields, ...carFields });
+      const autoBookReply = await tryAutoBook(chosenCarThisTurn, searchDraft, text, leadAfterThisTurn);
+      if (autoBookReply) {
+        pushAssistantMessage(autoBookReply, false);
+        setLoading(false);
+        return;
+      }
+      // Missing name/email — ask for it instead of silently falling through
+      // to the generic "click Rent Now" message below.
+      pushAssistantMessage(
+        `Happy to book the ${chosenCarThisTurn.name} for you right now — what name and email should I put the reservation under?`,
+        false
+      );
+      setLoading(false);
+      return;
+    }
 
     const contextualReply =
       answerAvailabilityFollowUp(text, rentalContext) ??
@@ -379,6 +448,28 @@ export default function AIAssistant() {
       { role: "user", content: text },
     ];
 
+    // Catches the case where booking intent and a car were already established
+    // earlier in the conversation, and this message is simply the visitor
+    // finally supplying their name/email — book now rather than sending that
+    // detail into the general chat model.
+    const leadAfterThisMessage = await handleLeadCapture(text, { ...knownLocationFields, ...carFields });
+    const carToBook = chosenCarThisTurn ?? extractMentionedCars(lastMentionedCarName ?? "")[0];
+    if (
+      carToBook &&
+      lastSearchResult &&
+      searchDraft &&
+      hasCompleteSearchDraft(searchDraft) &&
+      (leadAfterThisMessage.name || leadAfterThisMessage.email) &&
+      !leadSaved
+    ) {
+      const autoBookReply = await tryAutoBook(carToBook, searchDraft, text, leadAfterThisMessage);
+      if (autoBookReply) {
+        pushAssistantMessage(autoBookReply, false);
+        setLoading(false);
+        return;
+      }
+    }
+
     const backendReady = Boolean(backendStatus && backendStatus !== "checking" && backendStatus.hasOpenRouterKey);
     let replyText: string | null = null;
     let usedFallback = false;
@@ -409,7 +500,6 @@ export default function AIAssistant() {
     }
 
     pushAssistantMessage(replyText, usedFallback);
-    await handleLeadCapture(text, { ...knownLocationFields, ...carFields });
     setLoading(false);
   };
 
