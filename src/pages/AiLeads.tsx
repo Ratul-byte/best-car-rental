@@ -21,6 +21,16 @@ function fmt(dateStr?: string) {
   return Number.isNaN(d.getTime()) ? dateStr : d.toLocaleString();
 }
 
+function fmtLocation(city?: string, region?: string) {
+  if (!city) return "—";
+  return region ? `${region}, ${city}` : city;
+}
+
+function fmtWhen(date?: string, time?: string) {
+  if (!date) return "—";
+  return time ? `${date} ${time}` : date;
+}
+
 export default function AiLeads() {
   const [health, setHealth] = useState<HealthStatus | null | "checking">("checking");
   const [leads, setLeads] = useState<(BackendLead | Lead)[]>([]);
@@ -131,11 +141,17 @@ export default function AiLeads() {
         <div className="bg-white rounded-2xl shadow-[0_1px_1px_rgba(198,198,198,0.2)] p-5 mb-6">
           <h2 className="font-bold text-[#1A202C] mb-4">Captured Leads ({leads.length})</h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[560px]">
+            <table className="w-full text-sm min-w-[980px]">
               <thead>
                 <tr className="border-b border-[#f5f5f5] text-left text-[#5B6670] text-xs">
                   <th className="py-2 font-semibold">Name</th>
                   <th className="py-2 font-semibold">Email</th>
+                  <th className="py-2 font-semibold">Phone</th>
+                  <th className="py-2 font-semibold">Car Model</th>
+                  <th className="py-2 font-semibold">Pick-up</th>
+                  <th className="py-2 font-semibold">Pick-up Date/Time</th>
+                  <th className="py-2 font-semibold">Drop-off</th>
+                  <th className="py-2 font-semibold">Drop-off Date/Time</th>
                   <th className="py-2 font-semibold">Trip Type</th>
                   <th className="py-2 font-semibold">Budget/day</th>
                   <th className="py-2 font-semibold">Passengers</th>
@@ -147,6 +163,12 @@ export default function AiLeads() {
                   <tr key={("id" in l && l.id) || i} className="border-b border-[#f9f9f9]">
                     <td className="py-2.5 text-[#212b36] font-medium">{l.name || "—"}</td>
                     <td className="py-2.5 text-[#212b36]">{l.email || "—"}</td>
+                    <td className="py-2.5 text-[#212b36]">{l.phone || "—"}</td>
+                    <td className="py-2.5 text-[#212b36]">{l.carModel || "—"}</td>
+                    <td className="py-2.5 text-[#212b36]">{fmtLocation(l.pickupCity, l.pickupRegion)}</td>
+                    <td className="py-2.5 text-[#212b36]">{fmtWhen(l.pickupDate, l.pickupTime)}</td>
+                    <td className="py-2.5 text-[#212b36]">{fmtLocation(l.dropoffCity, l.dropoffRegion)}</td>
+                    <td className="py-2.5 text-[#212b36]">{fmtWhen(l.dropoffDate, l.dropoffTime)}</td>
                     <td className="py-2.5 text-[#212b36]">{l.tripType || "—"}</td>
                     <td className="py-2.5 text-[#212b36]">{l.budgetPerDay ? `$${l.budgetPerDay}` : "—"}</td>
                     <td className="py-2.5 text-[#212b36]">{l.passengers ?? "—"}</td>
@@ -157,7 +179,7 @@ export default function AiLeads() {
                 ))}
                 {leads.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="text-center text-[#90A3BF] py-10">
+                    <td colSpan={12} className="text-center text-[#90A3BF] py-10">
                       No leads yet — chat with the AI assistant on the rental site to generate one.
                     </td>
                   </tr>

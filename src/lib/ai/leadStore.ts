@@ -71,5 +71,8 @@ export function mergeLead(current: Lead, fragment: Partial<Lead>): Lead {
 }
 
 export function isQualified(lead: Lead): boolean {
-  return Boolean(lead.email && (lead.budgetPerDay || lead.tripType || lead.passengers));
+  return Boolean(
+    lead.email &&
+      (lead.budgetPerDay || lead.tripType || lead.passengers || lead.pickupCity || lead.carModel)
+  );
 }

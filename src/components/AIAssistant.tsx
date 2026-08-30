@@ -17,6 +17,8 @@ import {
   extractLeadFragments,
   extractMentionedCars,
   offlineAssistantReply,
+  rentalSearchToLeadFields,
+  resolveChosenCar,
   type Car,
   type Lead,
 } from "../lib/ai/assistantEngine";
@@ -197,6 +199,7 @@ export default function AIAssistant() {
   const [unread, setUnread] = useState(0);
   const [backendStatus, setBackendStatus] = useState<HealthStatus | null | "checking">("checking");
   const [rentalContext, setRentalContext] = useState("");
+  const [lastSearchResult, setLastSearchResult] = useState<RentalSearchResult | null>(null);
   const [searchDraft, setSearchDraft] = useState<SearchDraft>({});
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -229,6 +232,7 @@ export default function AIAssistant() {
       const result = (event as CustomEvent<RentalSearchResult>).detail;
       if (!result) return;
       setRentalContext(availabilityContext(result));
+      setLastSearchResult(result);
     };
     window.addEventListener("bestcarrental:open-assistant", openHandler);
     window.addEventListener("bestcarrental:rental-search", searchHandler);
@@ -244,11 +248,15 @@ export default function AIAssistant() {
     if (!open) setUnread((u) => u + 1);
   };
 
-  const handleLeadCapture = async (userText: string) => {
+  const handleLeadCapture = async (userText: string, extra?: Partial<Lead>) => {
     // Only extract from what the visitor actually typed — never from the AI's own
     // reply text, which can mention unrelated keywords (e.g. a car recommended
     // "for business trips") and would otherwise silently overwrite a correct answer.
-    const fragments = extractLeadFragments(userText);
+    // `extra` carries structured facts the UI already knows for certain this turn
+    // (a completed rental search, the car the visitor just settled on), so every
+    // valuable input the assistant collects — not just what regexes can parse out
+    // of free text — ends up on the lead.
+    const fragments = { ...extractLeadFragments(userText), ...extra };
     if (Object.keys(fragments).length === 0) return;
     const merged = mergeLead(lead, fragments);
     setLead(merged);
@@ -275,12 +283,19 @@ export default function AIAssistant() {
 
     const lastAssistantMessage = [...messages].reverse().find((message) => message.role === "assistant");
     const lastMentionedCarName = lastAssistantMessage ? extractMentionedCars(lastAssistantMessage.text)[0]?.name : undefined;
+    // Everything already known about the visitor's pick-up/drop-off search from an
+    // earlier turn, so every branch below can attach it to the lead even when this
+    // particular message doesn't repeat it.
+    const knownLocationFields = lastSearchResult ? rentalSearchToLeadFields(lastSearchResult) : undefined;
+    const chosenCarThisTurn = resolveChosenCar(text, rentalContext, lastMentionedCarName);
+    const carFields = chosenCarThisTurn ? { carModel: chosenCarThisTurn.name } : undefined;
+
     const contextualReply =
       answerAvailabilityFollowUp(text, rentalContext) ??
       answerAvailabilityConversation(text, rentalContext, lastMentionedCarName);
     if (contextualReply) {
       pushAssistantMessage(contextualReply, false);
-      await handleLeadCapture(text);
+      await handleLeadCapture(text, { ...knownLocationFields, ...carFields });
       setLoading(false);
       return;
     }
@@ -290,18 +305,20 @@ export default function AIAssistant() {
       if (availability) {
         const context = availabilityContext(availability);
         setRentalContext(context);
+        setLastSearchResult(availability);
         publishRentalSearch(availability);
         const place = `${availability.pickup.region}, ${availability.pickup.city}`;
         const reply = availability.total
           ? `${availability.total} cars are available in ${place} from ${availability.pickupAt} to ${availability.dropoffAt}: ${availability.availableCars.join(", ")}.`
           : `There are no cars available in ${place} for that time. Try another region or different dates.`;
         pushAssistantMessage(reply, false);
-        await handleLeadCapture(text);
+        await handleLeadCapture(text, { ...rentalSearchToLeadFields(availability), ...carFields });
         setLoading(false);
         return;
       }
     } catch (error) {
       pushAssistantMessage(error instanceof Error ? error.message : "I couldn't check that availability. Please verify the city, region, dates, and times.", false);
+      await handleLeadCapture(text, { ...knownLocationFields, ...carFields });
       setLoading(false);
       return;
     }
@@ -311,6 +328,10 @@ export default function AIAssistant() {
       setSearchDraft(updatedDraft);
       if (!hasCompleteSearchDraft(updatedDraft)) {
         pushAssistantMessage(nextSearchQuestion(updatedDraft), false);
+        // Save whatever pieces of the search (city, region, date, time) are
+        // already pinned down, even though the draft isn't complete yet — an
+        // admin following up doesn't need to wait for the full search to finish.
+        await handleLeadCapture(text, { ...updatedDraft, ...carFields });
         setLoading(false);
         return;
       }
@@ -318,23 +339,26 @@ export default function AIAssistant() {
         const availability = await searchRentals(updatedDraft);
         const context = availabilityContext(availability);
         setRentalContext(context);
+        setLastSearchResult(availability);
         publishRentalSearch(availability);
         const place = `${availability.pickup.region}, ${availability.pickup.city}`;
         const reply = availability.total
           ? `${availability.total} cars are available in ${place} from ${availability.pickupAt} to ${availability.dropoffAt}: ${availability.availableCars.join(", ")}. Which one would you like to compare or reserve?`
           : `There are no cars available in ${place} for that time. Try another region or different dates.`;
         pushAssistantMessage(reply, false);
+        await handleLeadCapture(text, { ...rentalSearchToLeadFields(availability), ...carFields });
         setLoading(false);
         return;
       } catch (error) {
         pushAssistantMessage(error instanceof Error ? error.message : "I couldn't check that availability. Please adjust the dates or times.", false);
+        await handleLeadCapture(text, { ...updatedDraft, ...carFields });
         setLoading(false);
         return;
       }
     }
 
     const history: ChatMessage[] = [
-      { role: "system", content: buildSystemPrompt(rentalContext) },
+      { role: "system", content: buildSystemPrompt(rentalContext, lead) },
       ...messages.map((m) => ({ role: m.role, content: m.text }) as ChatMessage),
       { role: "user", content: text },
     ];
@@ -369,7 +393,7 @@ export default function AIAssistant() {
     }
 
     pushAssistantMessage(replyText, usedFallback);
-    await handleLeadCapture(text);
+    await handleLeadCapture(text, { ...knownLocationFields, ...carFields });
     setLoading(false);
   };
 

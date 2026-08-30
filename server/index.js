@@ -294,6 +294,15 @@ app.post("/api/leads", async (req, res) => {
     budgetPerDay: lead.budgetPerDay || null,
     passengers: lead.passengers || null,
     tripType: lead.tripType || null,
+    carModel: lead.carModel || null,
+    pickupCity: lead.pickupCity || null,
+    pickupRegion: lead.pickupRegion || null,
+    dropoffCity: lead.dropoffCity || null,
+    dropoffRegion: lead.dropoffRegion || null,
+    pickupDate: lead.pickupDate || null,
+    pickupTime: lead.pickupTime || null,
+    dropoffDate: lead.dropoffDate || null,
+    dropoffTime: lead.dropoffTime || null,
     interestedCarId: lead.interestedCarId || null,
     source: lead.source || "ai-assistant",
     createdAt: new Date().toISOString(),
@@ -342,7 +351,16 @@ app.post("/api/webhooks/:id/test", async (req, res) => {
   const delivery = await deliverWebhook(webhook, {
     event: "webhook.test",
     sentAt: new Date().toISOString(),
-    sample: { name: "Test Lead", email: "test@example.com", tripType: "Weekend getaway" },
+    sample: {
+      name: "Test Lead",
+      email: "test@example.com",
+      tripType: "Weekend getaway",
+      carModel: "Tesla Model 3",
+      pickupCity: "Dhaka",
+      pickupRegion: "Gulshan",
+      pickupDate: "2026-09-10",
+      pickupTime: "10:00",
+    },
   });
   res.json({ delivery });
 });
