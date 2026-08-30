@@ -1,0 +1,2306 @@
+[
+  {
+    "id": "new-york-1-1",
+    "carName": "Range Rover Sport",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-2",
+    "carName": "BMW 5 Series",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-3",
+    "carName": "Tesla Model 3",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-4",
+    "carName": "Toyota Camry",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-5",
+    "carName": "Porsche 911",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-6",
+    "carName": "Honda CR-V",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-7",
+    "carName": "Mercedes C-Class",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-8",
+    "carName": "Ford Mustang",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-9",
+    "carName": "Audi Q7",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-10",
+    "carName": "Volkswagen Golf",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-11",
+    "carName": "Lamborghini Huracan",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-12",
+    "carName": "Kia Picanto",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-13",
+    "carName": "Jaguar F-Pace",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-15",
+    "carName": "Mazda CX-5",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-1-16",
+    "carName": "Honda Civic",
+    "city": "New York, USA",
+    "region": "Manhattan",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-1",
+    "carName": "Range Rover Sport",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-2",
+    "carName": "BMW 5 Series",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-3",
+    "carName": "Tesla Model 3",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-4",
+    "carName": "Toyota Camry",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-5",
+    "carName": "Porsche 911",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-6",
+    "carName": "Honda CR-V",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-7",
+    "carName": "Mercedes C-Class",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-8",
+    "carName": "Ford Mustang",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-9",
+    "carName": "Audi Q7",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-10",
+    "carName": "Volkswagen Golf",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-11",
+    "carName": "Lamborghini Huracan",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-12",
+    "carName": "Kia Picanto",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-13",
+    "carName": "Jaguar F-Pace",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-15",
+    "carName": "Mazda CX-5",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-2-16",
+    "carName": "Honda Civic",
+    "city": "New York, USA",
+    "region": "Brooklyn",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-1",
+    "carName": "Range Rover Sport",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-2",
+    "carName": "BMW 5 Series",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-3",
+    "carName": "Tesla Model 3",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-4",
+    "carName": "Toyota Camry",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-5",
+    "carName": "Porsche 911",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-6",
+    "carName": "Honda CR-V",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-7",
+    "carName": "Mercedes C-Class",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-8",
+    "carName": "Ford Mustang",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-9",
+    "carName": "Audi Q7",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-10",
+    "carName": "Volkswagen Golf",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-11",
+    "carName": "Lamborghini Huracan",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-12",
+    "carName": "Kia Picanto",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-13",
+    "carName": "Jaguar F-Pace",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-15",
+    "carName": "Mazda CX-5",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "new-york-3-16",
+    "carName": "Honda Civic",
+    "city": "New York, USA",
+    "region": "Queens",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-1",
+    "carName": "Range Rover Sport",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-2",
+    "carName": "BMW 5 Series",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-3",
+    "carName": "Tesla Model 3",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-1-4",
+    "carName": "Toyota Camry",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-1-5",
+    "carName": "Porsche 911",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-6",
+    "carName": "Honda CR-V",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-7",
+    "carName": "Mercedes C-Class",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-8",
+    "carName": "Ford Mustang",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-1-9",
+    "carName": "Audi Q7",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-10",
+    "carName": "Volkswagen Golf",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-11",
+    "carName": "Lamborghini Huracan",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-12",
+    "carName": "Kia Picanto",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-13",
+    "carName": "Jaguar F-Pace",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-1-15",
+    "carName": "Mazda CX-5",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-1-16",
+    "carName": "Honda Civic",
+    "city": "London, UK",
+    "region": "Central London",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-1",
+    "carName": "Range Rover Sport",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-2",
+    "carName": "BMW 5 Series",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-3",
+    "carName": "Tesla Model 3",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-4",
+    "carName": "Toyota Camry",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-5",
+    "carName": "Porsche 911",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-2-6",
+    "carName": "Honda CR-V",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-7",
+    "carName": "Mercedes C-Class",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-8",
+    "carName": "Ford Mustang",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-2-9",
+    "carName": "Audi Q7",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-10",
+    "carName": "Volkswagen Golf",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-11",
+    "carName": "Lamborghini Huracan",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-12",
+    "carName": "Kia Picanto",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-13",
+    "carName": "Jaguar F-Pace",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-15",
+    "carName": "Mazda CX-5",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-2-16",
+    "carName": "Honda Civic",
+    "city": "London, UK",
+    "region": "Canary Wharf",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-1",
+    "carName": "Range Rover Sport",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-2",
+    "carName": "BMW 5 Series",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-3",
+    "carName": "Tesla Model 3",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-4",
+    "carName": "Toyota Camry",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-5",
+    "carName": "Porsche 911",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-6",
+    "carName": "Honda CR-V",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-3-7",
+    "carName": "Mercedes C-Class",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-8",
+    "carName": "Ford Mustang",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-9",
+    "carName": "Audi Q7",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-10",
+    "carName": "Volkswagen Golf",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-11",
+    "carName": "Lamborghini Huracan",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-12",
+    "carName": "Kia Picanto",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-3-13",
+    "carName": "Jaguar F-Pace",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "london-3-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-15",
+    "carName": "Mazda CX-5",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "london-3-16",
+    "carName": "Honda Civic",
+    "city": "London, UK",
+    "region": "Heathrow",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-1",
+    "carName": "Range Rover Sport",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-2",
+    "carName": "BMW 5 Series",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-3",
+    "carName": "Tesla Model 3",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-4",
+    "carName": "Toyota Camry",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-5",
+    "carName": "Porsche 911",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-6",
+    "carName": "Honda CR-V",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-7",
+    "carName": "Mercedes C-Class",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-8",
+    "carName": "Ford Mustang",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-9",
+    "carName": "Audi Q7",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-10",
+    "carName": "Volkswagen Golf",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-12",
+    "carName": "Kia Picanto",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-15",
+    "carName": "Mazda CX-5",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-1-16",
+    "carName": "Honda Civic",
+    "city": "Dubai, UAE",
+    "region": "Downtown Dubai",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-1",
+    "carName": "Range Rover Sport",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-2",
+    "carName": "BMW 5 Series",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-3",
+    "carName": "Tesla Model 3",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-4",
+    "carName": "Toyota Camry",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-5",
+    "carName": "Porsche 911",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-6",
+    "carName": "Honda CR-V",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-7",
+    "carName": "Mercedes C-Class",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-8",
+    "carName": "Ford Mustang",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-9",
+    "carName": "Audi Q7",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-10",
+    "carName": "Volkswagen Golf",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-12",
+    "carName": "Kia Picanto",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-15",
+    "carName": "Mazda CX-5",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-2-16",
+    "carName": "Honda Civic",
+    "city": "Dubai, UAE",
+    "region": "Dubai Marina",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-1",
+    "carName": "Range Rover Sport",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-2",
+    "carName": "BMW 5 Series",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-3",
+    "carName": "Tesla Model 3",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-4",
+    "carName": "Toyota Camry",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-5",
+    "carName": "Porsche 911",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-6",
+    "carName": "Honda CR-V",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-7",
+    "carName": "Mercedes C-Class",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-8",
+    "carName": "Ford Mustang",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-9",
+    "carName": "Audi Q7",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-10",
+    "carName": "Volkswagen Golf",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-12",
+    "carName": "Kia Picanto",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-15",
+    "carName": "Mazda CX-5",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "dubai-3-16",
+    "carName": "Honda Civic",
+    "city": "Dubai, UAE",
+    "region": "Dubai Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-1",
+    "carName": "Range Rover Sport",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-2",
+    "carName": "BMW 5 Series",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-3",
+    "carName": "Tesla Model 3",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-4",
+    "carName": "Toyota Camry",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-5",
+    "carName": "Porsche 911",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-6",
+    "carName": "Honda CR-V",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-7",
+    "carName": "Mercedes C-Class",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-8",
+    "carName": "Ford Mustang",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-9",
+    "carName": "Audi Q7",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-10",
+    "carName": "Volkswagen Golf",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-12",
+    "carName": "Kia Picanto",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-15",
+    "carName": "Mazda CX-5",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-1-16",
+    "carName": "Honda Civic",
+    "city": "Warsaw, Poland",
+    "region": "Śródmieście",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-1",
+    "carName": "Range Rover Sport",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-2",
+    "carName": "BMW 5 Series",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-3",
+    "carName": "Tesla Model 3",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-4",
+    "carName": "Toyota Camry",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-5",
+    "carName": "Porsche 911",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-6",
+    "carName": "Honda CR-V",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-7",
+    "carName": "Mercedes C-Class",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-8",
+    "carName": "Ford Mustang",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-9",
+    "carName": "Audi Q7",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-10",
+    "carName": "Volkswagen Golf",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-12",
+    "carName": "Kia Picanto",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-15",
+    "carName": "Mazda CX-5",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-2-16",
+    "carName": "Honda Civic",
+    "city": "Warsaw, Poland",
+    "region": "Mokotów",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-1",
+    "carName": "Range Rover Sport",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-2",
+    "carName": "BMW 5 Series",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-3",
+    "carName": "Tesla Model 3",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-4",
+    "carName": "Toyota Camry",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-5",
+    "carName": "Porsche 911",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-6",
+    "carName": "Honda CR-V",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-7",
+    "carName": "Mercedes C-Class",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-8",
+    "carName": "Ford Mustang",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-9",
+    "carName": "Audi Q7",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-10",
+    "carName": "Volkswagen Golf",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-12",
+    "carName": "Kia Picanto",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-15",
+    "carName": "Mazda CX-5",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "warsaw-3-16",
+    "carName": "Honda Civic",
+    "city": "Warsaw, Poland",
+    "region": "Warsaw Chopin Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-1",
+    "carName": "Range Rover Sport",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-2",
+    "carName": "BMW 5 Series",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-3",
+    "carName": "Tesla Model 3",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-4",
+    "carName": "Toyota Camry",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-5",
+    "carName": "Porsche 911",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-6",
+    "carName": "Honda CR-V",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-7",
+    "carName": "Mercedes C-Class",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-8",
+    "carName": "Ford Mustang",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-9",
+    "carName": "Audi Q7",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-10",
+    "carName": "Volkswagen Golf",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-12",
+    "carName": "Kia Picanto",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-15",
+    "carName": "Mazda CX-5",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-1-16",
+    "carName": "Honda Civic",
+    "city": "Tokyo, Japan",
+    "region": "Shinjuku",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-1",
+    "carName": "Range Rover Sport",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-2",
+    "carName": "BMW 5 Series",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-3",
+    "carName": "Tesla Model 3",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-4",
+    "carName": "Toyota Camry",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-5",
+    "carName": "Porsche 911",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-6",
+    "carName": "Honda CR-V",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-7",
+    "carName": "Mercedes C-Class",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-8",
+    "carName": "Ford Mustang",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-9",
+    "carName": "Audi Q7",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-10",
+    "carName": "Volkswagen Golf",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-12",
+    "carName": "Kia Picanto",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-15",
+    "carName": "Mazda CX-5",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-2-16",
+    "carName": "Honda Civic",
+    "city": "Tokyo, Japan",
+    "region": "Shibuya",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-1",
+    "carName": "Range Rover Sport",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-2",
+    "carName": "BMW 5 Series",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-3",
+    "carName": "Tesla Model 3",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-4",
+    "carName": "Toyota Camry",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-5",
+    "carName": "Porsche 911",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-6",
+    "carName": "Honda CR-V",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-7",
+    "carName": "Mercedes C-Class",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-8",
+    "carName": "Ford Mustang",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-9",
+    "carName": "Audi Q7",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-10",
+    "carName": "Volkswagen Golf",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-12",
+    "carName": "Kia Picanto",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-15",
+    "carName": "Mazda CX-5",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "tokyo-3-16",
+    "carName": "Honda Civic",
+    "city": "Tokyo, Japan",
+    "region": "Tokyo Haneda Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-1",
+    "carName": "Range Rover Sport",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-2",
+    "carName": "BMW 5 Series",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-3",
+    "carName": "Tesla Model 3",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-4",
+    "carName": "Toyota Camry",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-5",
+    "carName": "Porsche 911",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-6",
+    "carName": "Honda CR-V",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-7",
+    "carName": "Mercedes C-Class",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-8",
+    "carName": "Ford Mustang",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-9",
+    "carName": "Audi Q7",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-10",
+    "carName": "Volkswagen Golf",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-12",
+    "carName": "Kia Picanto",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-15",
+    "carName": "Mazda CX-5",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-1-16",
+    "carName": "Honda Civic",
+    "city": "Sydney, Australia",
+    "region": "Sydney CBD",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-1",
+    "carName": "Range Rover Sport",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-2",
+    "carName": "BMW 5 Series",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-3",
+    "carName": "Tesla Model 3",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-4",
+    "carName": "Toyota Camry",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-5",
+    "carName": "Porsche 911",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-6",
+    "carName": "Honda CR-V",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-7",
+    "carName": "Mercedes C-Class",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-8",
+    "carName": "Ford Mustang",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-9",
+    "carName": "Audi Q7",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-10",
+    "carName": "Volkswagen Golf",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-12",
+    "carName": "Kia Picanto",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-15",
+    "carName": "Mazda CX-5",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-2-16",
+    "carName": "Honda Civic",
+    "city": "Sydney, Australia",
+    "region": "Bondi",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-1",
+    "carName": "Range Rover Sport",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-2",
+    "carName": "BMW 5 Series",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-3",
+    "carName": "Tesla Model 3",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-4",
+    "carName": "Toyota Camry",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-5",
+    "carName": "Porsche 911",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-6",
+    "carName": "Honda CR-V",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-7",
+    "carName": "Mercedes C-Class",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-8",
+    "carName": "Ford Mustang",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-9",
+    "carName": "Audi Q7",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": false,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-10",
+    "carName": "Volkswagen Golf",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-11",
+    "carName": "Lamborghini Huracan",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-12",
+    "carName": "Kia Picanto",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-13",
+    "carName": "Jaguar F-Pace",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-14",
+    "carName": "Hyundai Ioniq 5",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-15",
+    "carName": "Mazda CX-5",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": true,
+    "bookings": []
+  },
+  {
+    "id": "sydney-3-16",
+    "carName": "Honda Civic",
+    "city": "Sydney, Australia",
+    "region": "Sydney Airport",
+    "available": false,
+    "bookings": []
+  }
+]

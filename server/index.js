@@ -72,6 +72,77 @@ const PORT = process.env.PORT || 8787;
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY || "";
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free";
 
+/* ---------------------------------- Rental inventory ---------------------------------- */
+const rentalInventoryFile = path.join(__dirname, "data", "rentalInventory.json");
+const rentalInventory = JSON.parse(fs.readFileSync(rentalInventoryFile, "utf8"));
+const rentalCars = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "carCatalog.json"), "utf8"));
+
+function validDateTime(value) {
+  return typeof value === "string" && !Number.isNaN(new Date(value).getTime());
+}
+
+function isOverlapping(aStart, aEnd, bStart, bEnd) {
+  return new Date(aStart).getTime() < new Date(bEnd).getTime() && new Date(aEnd).getTime() > new Date(bStart).getTime();
+}
+
+function findLocation(city, region) {
+  return rentalInventory.some((row) => row.city === city && row.region === region);
+}
+
+function findAvailableCars(city, region, pickupAt, dropoffAt) {
+  return rentalInventory
+    .filter((row) => row.city === city && row.region === region && row.available !== false)
+    .filter((row) => !row.bookings.some((booking) => isOverlapping(pickupAt, dropoffAt, booking.pickupAt, booking.dropoffAt)))
+    .map((row) => row.carName)
+    .filter((name, index, list) => list.indexOf(name) === index);
+}
+
+function rentalSearchResult({ pickupCity, pickupRegion, dropoffCity, dropoffRegion, pickupAt, dropoffAt }) {
+  if (!pickupCity || !pickupRegion || !dropoffCity || !dropoffRegion) throw new Error("Both pickup and drop-off city and region are required");
+  if (pickupCity !== dropoffCity) throw new Error("Pick-up and drop-off must be in the same city; choose another region in that city for drop-off");
+  if (!findLocation(pickupCity, pickupRegion)) throw new Error("Pickup region does not belong to the selected city");
+  if (!findLocation(dropoffCity, dropoffRegion)) throw new Error("Drop-off region does not belong to the selected city");
+  if (!validDateTime(pickupAt) || !validDateTime(dropoffAt)) throw new Error("Valid pickup and drop-off date/time are required");
+  if (new Date(dropoffAt).getTime() <= new Date(pickupAt).getTime()) throw new Error("Drop-off must be after pickup");
+
+  const availableCars = findAvailableCars(pickupCity, pickupRegion, pickupAt, dropoffAt);
+  return { pickup: { city: pickupCity, region: pickupRegion }, dropoff: { city: dropoffCity, region: dropoffRegion }, pickupAt, dropoffAt, availableCars, total: availableCars.length };
+}
+
+app.get("/api/rentals/locations", (_req, res) => {
+  const locations = {};
+  for (const row of rentalInventory) {
+    locations[row.city] ||= [];
+    if (!locations[row.city].includes(row.region)) locations[row.city].push(row.region);
+  }
+  res.json({ locations });
+});
+
+app.get("/api/rentals/search", (req, res) => {
+  try {
+    res.json(rentalSearchResult(req.query));
+  } catch (err) {
+    res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+app.post("/api/rentals/bookings", (req, res) => {
+  try {
+    const { carName, pickupCity, pickupRegion, dropoffCity, dropoffRegion, pickupAt, dropoffAt } = req.body || {};
+    const result = rentalSearchResult({ pickupCity, pickupRegion, dropoffCity, dropoffRegion, pickupAt, dropoffAt });
+    if (!result.availableCars.includes(carName)) return res.status(409).json({ error: `${carName} is no longer available for that pickup region and time` });
+
+    const unit = rentalInventory.find((row) => row.city === pickupCity && row.region === pickupRegion && row.carName === carName && row.available !== false && !row.bookings.some((b) => isOverlapping(pickupAt, dropoffAt, b.pickupAt, b.dropoffAt)));
+    if (!unit) return res.status(409).json({ error: `${carName} is no longer available for that pickup region and time` });
+    unit.bookings.push({ bookingId: nanoid(10), pickupAt, dropoffAt, dropoffCity, dropoffRegion });
+    fs.writeFileSync(rentalInventoryFile, JSON.stringify(rentalInventory, null, 2) + "\n");
+    res.status(201).json({ bookingId: unit.bookings.at(-1).bookingId, carName, pickup: { city: pickupCity, region: pickupRegion }, dropoff: { city: dropoffCity, region: dropoffRegion }, pickupAt, dropoffAt });
+  } catch (err) {
+    res.status(400).json({ error: err instanceof Error ? err.message : String(err) });
+  }
+});
+
+
 /* ---------------------------------- Dashboard analytics ---------------------------------- */
 // Loaded once at startup from server/data/dashboard-seed.json (+ carCatalog.json).
 // Restart the server after replacing the seed file to pick up new data.

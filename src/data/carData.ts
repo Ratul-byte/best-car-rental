@@ -209,6 +209,15 @@ export const cars = [
   },
 ];
 
+export const cityRegions: Record<string, string[]> = {
+  "New York, USA": ["Manhattan", "Brooklyn", "Queens"],
+  "London, UK": ["Central London", "Canary Wharf", "Heathrow"],
+  "Dubai, UAE": ["Downtown Dubai", "Dubai Marina", "Dubai Airport"],
+  "Warsaw, Poland": ["Śródmieście", "Mokotów", "Warsaw Chopin Airport"],
+  "Tokyo, Japan": ["Shinjuku", "Shibuya", "Tokyo Haneda Airport"],
+  "Sydney, Australia": ["Sydney CBD", "Bondi", "Sydney Airport"],
+};
+
 export const locations = [
   "New York, USA",
   "London, UK",

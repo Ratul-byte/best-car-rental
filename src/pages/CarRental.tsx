@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { cars, testimonials, categories, locations } from "../data/carData";
+import { cars, testimonials, categories } from "../data/carData";
 import AIAssistant from "../components/AIAssistant";
 import { createOrder } from "../lib/dashboard/dashboardClient";
+import { bookRental, configuredRentalLocations, getRentalLocations, searchRentals, type RentalSearchResult } from "../lib/rentalClient";
 
 const imgSiteLogo = "/assets/f93be.png";
 
@@ -316,12 +317,17 @@ export default function CarRental() {
   const [visibleCount, setVisibleCount] = useState(8);
 
   const [pickupLocation, setPickupLocation] = useState("");
+  const [locationRegions, setLocationRegions] = useState<Record<string, string[]>>(configuredRentalLocations);
+  const [pickupRegion, setPickupRegion] = useState("");
   const [dropoffLocation, setDropoffLocation] = useState("");
+  const [dropoffRegion, setDropoffRegion] = useState("");
   const [pickupDate, setPickupDate] = useState("");
   const [dropoffDate, setDropoffDate] = useState("");
   const [pickupTime, setPickupTime] = useState("");
   const [dropoffTime, setDropoffTime] = useState("");
   const [searchNotice, setSearchNotice] = useState("");
+  const [searching, setSearching] = useState(false);
+  const [searchResult, setSearchResult] = useState<RentalSearchResult | null>(null);
 
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const autoplayRef = useRef<number | null>(null);
@@ -335,6 +341,39 @@ export default function CarRental() {
     };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    getRentalLocations().then((result) => {
+      if (active && Object.keys(result.locations).length > 0) setLocationRegions(result.locations);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const searchHandler = (event: Event) => {
+      const result = (event as CustomEvent<RentalSearchResult>).detail;
+      if (!result) return;
+      setPickupLocation(result.pickup.city);
+      setPickupRegion(result.pickup.region);
+      setDropoffLocation(result.dropoff.city);
+      setDropoffRegion(result.dropoff.region);
+      const [pickupDate, pickupTime = ""] = result.pickupAt.split("T");
+      const [dropoffDate, dropoffTime = ""] = result.dropoffAt.split("T");
+      setPickupDate(pickupDate);
+      setPickupTime(pickupTime.slice(0, 5));
+      setDropoffDate(dropoffDate);
+      setDropoffTime(dropoffTime.slice(0, 5));
+      setSearchResult(result);
+      setActiveTab("Available");
+      setVisibleCount(8);
+      setSearchNotice(`${result.total} car${result.total !== 1 ? "s" : ""} available in ${result.pickup.region}, ${result.pickup.city} for your selected time.`);
+    };
+    window.addEventListener("bestcarrental:rental-search", searchHandler);
+    return () => window.removeEventListener("bestcarrental:rental-search", searchHandler);
+  }, []);
+
   const restartAutoplay = () => {
     if (autoplayRef.current) window.clearInterval(autoplayRef.current);
     autoplayRef.current = window.setInterval(() => {
@@ -343,6 +382,7 @@ export default function CarRental() {
   };
 
   const filteredCars = cars.filter((c) => {
+    if (searchResult && !searchResult.availableCars.includes(c.name)) return false;
     if (activeTab === "Popular") return true;
     if (activeTab === "Large Car") return ["SUV", "Luxury"].includes(c.category);
     if (activeTab === "Small Car") return ["Sedan", "Compact"].includes(c.category);
@@ -358,18 +398,39 @@ export default function CarRental() {
   };
 
   const handleSwap = () => {
-    setPickupLocation(dropoffLocation);
-    setDropoffLocation(pickupLocation);
-    setPickupDate(dropoffDate);
-    setDropoffDate(pickupDate);
+    // Pick-up and drop-off are always in the same city. Only the region and
+    // rental time are swappable; swapping the cities could otherwise create an
+    // invalid location pair.
+    setPickupRegion(dropoffRegion); setDropoffRegion(pickupRegion);
+    setPickupDate(dropoffDate); setDropoffDate(pickupDate);
+    setPickupTime(dropoffTime); setDropoffTime(pickupTime); setSearchResult(null);
   };
 
-  const handleSearch = () => {
-    const el = document.querySelector("#catalog");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    const loc = pickupLocation || "any location";
-    setSearchNotice(`Showing ${filteredCars.length} cars available near ${loc}`);
-    window.setTimeout(() => setSearchNotice(""), 4000);
+  const handleSearch = async () => {
+    if (!pickupLocation || !pickupRegion || !dropoffLocation || !dropoffRegion) {
+      setSearchNotice("Choose a city and one of its regions for both pick-up and drop-off."); return;
+    }
+    if (!pickupDate || !pickupTime || !dropoffDate || !dropoffTime) {
+      setSearchNotice("Choose both pick-up and drop-off date and time."); return;
+    }
+    if (pickupLocation !== dropoffLocation) {
+      setSearchNotice("Pick-up and drop-off must be in the same city. Choose a different region for drop-off instead."); return;
+    }
+    if (new Date(`${dropoffDate}T${dropoffTime}`).getTime() <= new Date(`${pickupDate}T${pickupTime}`).getTime()) {
+      setSearchNotice("Drop-off must be after pick-up."); return;
+    }
+    setSearching(true);
+    try {
+      const result = await searchRentals({ pickupCity: pickupLocation, pickupRegion, dropoffCity: dropoffLocation, dropoffRegion, pickupDate, pickupTime, dropoffDate, dropoffTime });
+      setSearchResult(result);
+      setActiveTab("Available");
+      setVisibleCount(8);
+      window.dispatchEvent(new CustomEvent("bestcarrental:rental-search", { detail: result }));
+      document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      setSearchNotice(`${result.total} car${result.total !== 1 ? "s" : ""} available in ${pickupRegion}, ${pickupLocation} for your selected time.`);
+    } catch (err) {
+      setSearchResult(null); setSearchNotice(err instanceof Error ? err.message : "Unable to search availability. Please try again.");
+    } finally { setSearching(false); }
   };
 
   const [rentNotice, setRentNotice] = useState("");
@@ -379,6 +440,14 @@ export default function CarRental() {
       pickupDate && dropoffDate
         ? Math.max(1, Math.round((new Date(dropoffDate).getTime() - new Date(pickupDate).getTime()) / 86400000))
         : 1;
+    if (!searchResult || !searchResult.availableCars.includes(car.name)) {
+      setRentNotice("Search for availability first so the selected car and time can be reserved safely."); return false;
+    }
+    try {
+      await bookRental({ carName: car.name, pickupCity: pickupLocation, pickupRegion, dropoffCity: dropoffLocation, dropoffRegion, pickupDate, pickupTime, dropoffDate, dropoffTime });
+    } catch (err) {
+      setRentNotice(err instanceof Error ? err.message : "This car is no longer available for the selected time."); return false;
+    }
     const rawLocation = pickupLocation || dropoffLocation;
     const country = rawLocation ? rawLocation.split(",").pop()?.trim() : undefined;
 
@@ -511,18 +580,16 @@ export default function CarRental() {
                 <IconPin /> Pick-Up
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <select
-                  value={pickupLocation}
-                  onChange={(e) => setPickupLocation(e.target.value)}
-                  className="px-3 py-2.5 text-sm border border-[#e2e8f0] rounded-xl outline-none focus:border-[#3563E9] transition-colors bg-white text-[#1A202C] appearance-none"
-                >
-                  <option value="">Select your city</option>
-                  {locations.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
+                <div className="grid grid-cols-1 gap-2">
+                  <select value={pickupLocation} onChange={(e) => { const city = e.target.value; setPickupLocation(city); setDropoffLocation(city); setPickupRegion(""); setDropoffRegion(""); setSearchResult(null); setSearchNotice(""); }} className="px-3 py-2.5 text-sm border border-[#e2e8f0] rounded-xl outline-none focus:border-[#3563E9] bg-white text-[#1A202C] appearance-none">
+                    <option value="">Select your city</option>
+                    {Object.keys(locationRegions).map((loc) => <option key={loc} value={loc}>{loc}</option>)}
+                  </select>
+                  <select value={pickupRegion} onChange={(e) => { setPickupRegion(e.target.value); setSearchResult(null); }} disabled={!pickupLocation} className="px-3 py-2.5 text-sm border border-[#e2e8f0] rounded-xl outline-none focus:border-[#3563E9] bg-white text-[#1A202C] appearance-none disabled:bg-[#f8fafc] disabled:text-[#94a3b8]">
+                    <option value="">Select pick-up region</option>
+                    {(locationRegions[pickupLocation] || []).map((region) => <option key={region} value={region}>{region}</option>)}
+                  </select>
+                </div>
                 <div className="flex gap-2">
                   <input
                     type="date"
@@ -560,18 +627,16 @@ export default function CarRental() {
                 <IconPin color="#90A3BF" /> Drop-Off
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <select
-                  value={dropoffLocation}
-                  onChange={(e) => setDropoffLocation(e.target.value)}
-                  className="px-3 py-2.5 text-sm border border-[#e2e8f0] rounded-xl outline-none focus:border-[#3563E9] transition-colors bg-white text-[#1A202C] appearance-none"
-                >
-                  <option value="">Select your city</option>
-                  {locations.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
+                <div className="grid grid-cols-1 gap-2">
+                  <select value={dropoffLocation} disabled className="px-3 py-2.5 text-sm border border-[#e2e8f0] rounded-xl outline-none bg-[#f8fafc] text-[#64748b] disabled:cursor-not-allowed">
+                    <option value="">Choose pick-up city first</option>
+                    {pickupLocation && <option value={pickupLocation}>{pickupLocation}</option>}
+                  </select>
+                  <select value={dropoffRegion} onChange={(e) => { setDropoffRegion(e.target.value); setSearchResult(null); }} disabled={!pickupLocation} className="px-3 py-2.5 text-sm border border-[#e2e8f0] rounded-xl outline-none focus:border-[#3563E9] bg-white text-[#1A202C] appearance-none disabled:bg-[#f8fafc] disabled:text-[#94a3b8]">
+                    <option value="">Select drop-off region</option>
+                    {(locationRegions[pickupLocation] || []).map((region) => <option key={region} value={region}>{region}</option>)}
+                  </select>
+                </div>
                 <div className="flex gap-2">
                   <input
                     type="date"
@@ -597,7 +662,7 @@ export default function CarRental() {
                 <circle cx="6.5" cy="6.5" r="4.5" stroke="white" strokeWidth="1.5" />
                 <path d="M11 11l3 3" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
-              Search
+              {searching ? "Searching…" : "Search"}
             </button>
           </div>
           {searchNotice && (
@@ -670,14 +735,20 @@ export default function CarRental() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-[#3563E9] font-bold text-xs uppercase tracking-widest mb-2">Rental Details</p>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A202C]">Most popular car rental deals</h2>
-              <p className="text-[#90A3BF] text-sm mt-1 max-w-md">A high-performing car rental website platform for any car company.</p>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A202C]">
+                {activeTab === "Available" ? "Cars available for your search" : "Most popular car rental deals"}
+              </h2>
+              <p className="text-[#90A3BF] text-sm mt-1 max-w-md">
+                {activeTab === "Available" && searchResult
+                  ? `${searchResult.total} vehicles available in ${searchResult.pickup.region}, ${searchResult.pickup.city} for the selected time.`
+                  : "A high-performing car rental website platform for any car company."}
+              </p>
             </div>
           </div>
 
           {/* Category Tabs */}
           <div className="flex gap-2 flex-wrap mb-8 border-b border-[#f6f7f9] pb-4">
-            {categories.map((cat) => (
+            {(searchResult ? [...categories, "Available"] : categories).map((cat) => (
               <button
                 key={cat}
                 onClick={() => handleTabChange(cat)}

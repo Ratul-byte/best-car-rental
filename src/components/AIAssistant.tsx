@@ -12,6 +12,8 @@ import {
 } from "../lib/ai/openrouterClient";
 import {
   buildSystemPrompt,
+  answerAvailabilityConversation,
+  answerAvailabilityFollowUp,
   extractLeadFragments,
   extractMentionedCars,
   offlineAssistantReply,
@@ -20,6 +22,7 @@ import {
 } from "../lib/ai/assistantEngine";
 import { getWebhookUrl, isQualified, mergeLead, saveLead, setWebhookUrl } from "../lib/ai/leadStore";
 import { checkBackendHealth, chatViaBackend, saveLeadViaBackend, type HealthStatus } from "../lib/ai/backendClient";
+import { configuredRentalLocations, searchRentals, type RentalSearch, type RentalSearchResult } from "../lib/rentalClient";
 
 interface DisplayMessage {
   id: string;
@@ -33,10 +36,128 @@ const SUGGESTIONS = [
   "I need an SUV for 5 people under $100/day",
   "What's your cheapest electric car?",
   "Best car for a weekend road trip",
+  "Which cars are available in my selected region?",
 ];
 
 function uid() {
   return Math.random().toString(36).slice(2);
+}
+
+function availabilityContext(result: RentalSearchResult) {
+  return [
+    `Pickup: ${result.pickup.region}, ${result.pickup.city}`,
+    `Drop-off: ${result.dropoff.region}, ${result.dropoff.city}`,
+    `Time: ${result.pickupAt} to ${result.dropoffAt}`,
+    `Available cars (${result.total}): ${result.availableCars.join(", ") || "none"}`,
+  ].join("\n");
+}
+
+function publishRentalSearch(result: RentalSearchResult) {
+  window.dispatchEvent(new CustomEvent("bestcarrental:rental-search", { detail: result }));
+}
+
+type SearchDraft = Partial<RentalSearch>;
+
+function toIsoDate(value: string): string | null {
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+}
+
+function datesMentionedIn(text: string): string[] {
+  const exactDates = text.match(/\b\d{4}-\d{2}-\d{2}\b/g) ?? [];
+  const naturalDates = text.match(/\b(?:\d{1,2}\s+)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+\d{1,2})?(?:,?\s+\d{4})?\b/gi) ?? [];
+  return [...exactDates, ...naturalDates]
+    .map((date) => toIsoDate(date))
+    .filter((date): date is string => Boolean(date));
+}
+
+function timesMentionedIn(text: string): string[] {
+  const twentyFourHour = text.match(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/g) ?? [];
+  const amPm = text.match(/\b(?:1[0-2]|0?[1-9])(?::[0-5]\d)?\s?(?:am|pm)\b/gi) ?? [];
+  return [...twentyFourHour, ...amPm].map((value) => {
+    if (!/[ap]m/i.test(value)) return value;
+    const match = value.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+    if (!match) return value;
+    let hour = Number(match[1]);
+    if (match[3].toLowerCase() === "pm" && hour !== 12) hour += 12;
+    if (match[3].toLowerCase() === "am" && hour === 12) hour = 0;
+    return `${String(hour).padStart(2, "0")}:${match[2] ?? "00"}`;
+  });
+}
+
+function updateSearchDraft(text: string, current: SearchDraft): SearchDraft | null {
+  const lower = text.toLocaleLowerCase();
+  const city = Object.keys(configuredRentalLocations).find((item) => {
+    const cityName = item.split(",")[0].toLocaleLowerCase();
+    return lower.includes(item.toLocaleLowerCase()) || lower.includes(cityName);
+  });
+  const isSearchConversation = Boolean(current.pickupCity || city || /\b(search|available|availability|rent|car)\b/i.test(text));
+  if (!isSearchConversation) return null;
+
+  const next: SearchDraft = city && city !== current.pickupCity
+    ? { pickupCity: city, dropoffCity: city }
+    : { ...current };
+  const regions = next.pickupCity
+    ? configuredRentalLocations[next.pickupCity].filter((region) => lower.includes(region.toLocaleLowerCase()))
+    : [];
+  if (regions.length) {
+    if (!next.pickupRegion) next.pickupRegion = regions[0];
+    if (regions.length > 1) next.dropoffRegion = regions[1];
+    else if (next.pickupRegion && regions[0] !== next.pickupRegion) next.dropoffRegion = regions[0];
+  }
+
+  const dates = datesMentionedIn(text);
+  if (dates[0] && !next.pickupDate) next.pickupDate = dates[0];
+  if (dates[1] && !next.dropoffDate) next.dropoffDate = dates[1];
+  const times = timesMentionedIn(text);
+  if (times[0] && !next.pickupTime) next.pickupTime = times[0];
+  if (times[1] && !next.dropoffTime) next.dropoffTime = times[1];
+  return next;
+}
+
+function nextSearchQuestion(draft: SearchDraft): string {
+  if (!draft.pickupCity) return `Which city would you like to rent in? Available cities include ${Object.keys(configuredRentalLocations).join(", ")}.`;
+  const regions = configuredRentalLocations[draft.pickupCity].join(", ");
+  if (!draft.pickupRegion) return `Great, ${draft.pickupCity}. Which pick-up region would you like: ${regions}?`;
+  if (!draft.dropoffRegion) return `Where will you drop off in ${draft.pickupCity}? Choose one of: ${regions}.`;
+  if (!draft.pickupDate) return "What is your pick-up date? You can write it as 2026-09-10.";
+  if (!draft.pickupTime) return "What time will you pick up the car? For example, 10:00 or 10 AM.";
+  if (!draft.dropoffDate) return "What is your drop-off date?";
+  return "What time will you drop off the car?";
+}
+
+function hasCompleteSearchDraft(draft: SearchDraft): draft is RentalSearch {
+  return Boolean(draft.pickupCity && draft.pickupRegion && draft.dropoffCity && draft.dropoffRegion && draft.pickupDate && draft.pickupTime && draft.dropoffDate && draft.dropoffTime);
+}
+
+async function searchAvailabilityMentionedIn(text: string): Promise<RentalSearchResult | null> {
+  if (!/\b(available|availability|which cars|what cars)\b/i.test(text)) return null;
+
+  const normalized = text.toLocaleLowerCase();
+  const city = Object.keys(configuredRentalLocations).find((item) => {
+    const cityName = item.split(",")[0].toLocaleLowerCase();
+    return normalized.includes(item.toLocaleLowerCase()) || normalized.includes(cityName);
+  });
+  if (!city) return null;
+
+  const regions = configuredRentalLocations[city].filter((region) => normalized.includes(region.toLocaleLowerCase()));
+  const dates = text.match(/\b\d{4}-\d{2}-\d{2}\b/g) ?? [];
+  const times = text.match(/\b(?:[01]\d|2[0-3]):[0-5]\d\b/g) ?? [];
+  if (!regions.length || dates.length < 2 || times.length < 2) return null;
+  const [pickupDate, dropoffDate] = dates as [string, string, ...string[]];
+  const [pickupTime, dropoffTime] = times as [string, string, ...string[]];
+
+  return searchRentals({
+    pickupCity: city,
+    pickupRegion: regions[0],
+    dropoffCity: city,
+    dropoffRegion: regions[1] ?? regions[0],
+    pickupDate,
+    pickupTime,
+    dropoffDate,
+    dropoffTime,
+  });
 }
 
 function CarMiniCard({ car }: { car: Car }) {
@@ -75,6 +196,8 @@ export default function AIAssistant() {
   const [webhookInput, setWebhookInput] = useState(getWebhookUrl());
   const [unread, setUnread] = useState(0);
   const [backendStatus, setBackendStatus] = useState<HealthStatus | null | "checking">("checking");
+  const [rentalContext, setRentalContext] = useState("");
+  const [searchDraft, setSearchDraft] = useState<SearchDraft>({});
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -102,8 +225,17 @@ export default function AIAssistant() {
 
   useEffect(() => {
     const openHandler = () => setOpen(true);
+    const searchHandler = (event: Event) => {
+      const result = (event as CustomEvent<RentalSearchResult>).detail;
+      if (!result) return;
+      setRentalContext(availabilityContext(result));
+    };
     window.addEventListener("bestcarrental:open-assistant", openHandler);
-    return () => window.removeEventListener("bestcarrental:open-assistant", openHandler);
+    window.addEventListener("bestcarrental:rental-search", searchHandler);
+    return () => {
+      window.removeEventListener("bestcarrental:open-assistant", openHandler);
+      window.removeEventListener("bestcarrental:rental-search", searchHandler);
+    };
   }, []);
 
   const pushAssistantMessage = (text: string, isFallback: boolean) => {
@@ -141,8 +273,68 @@ export default function AIAssistant() {
     setMessages((m) => [...m, { id: uid(), role: "user", text }]);
     setLoading(true);
 
+    const lastAssistantMessage = [...messages].reverse().find((message) => message.role === "assistant");
+    const lastMentionedCarName = lastAssistantMessage ? extractMentionedCars(lastAssistantMessage.text)[0]?.name : undefined;
+    const contextualReply =
+      answerAvailabilityFollowUp(text, rentalContext) ??
+      answerAvailabilityConversation(text, rentalContext, lastMentionedCarName);
+    if (contextualReply) {
+      pushAssistantMessage(contextualReply, false);
+      await handleLeadCapture(text);
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const availability = await searchAvailabilityMentionedIn(text);
+      if (availability) {
+        const context = availabilityContext(availability);
+        setRentalContext(context);
+        publishRentalSearch(availability);
+        const place = `${availability.pickup.region}, ${availability.pickup.city}`;
+        const reply = availability.total
+          ? `${availability.total} cars are available in ${place} from ${availability.pickupAt} to ${availability.dropoffAt}: ${availability.availableCars.join(", ")}.`
+          : `There are no cars available in ${place} for that time. Try another region or different dates.`;
+        pushAssistantMessage(reply, false);
+        await handleLeadCapture(text);
+        setLoading(false);
+        return;
+      }
+    } catch (error) {
+      pushAssistantMessage(error instanceof Error ? error.message : "I couldn't check that availability. Please verify the city, region, dates, and times.", false);
+      setLoading(false);
+      return;
+    }
+
+    const updatedDraft = updateSearchDraft(text, searchDraft);
+    if (updatedDraft) {
+      setSearchDraft(updatedDraft);
+      if (!hasCompleteSearchDraft(updatedDraft)) {
+        pushAssistantMessage(nextSearchQuestion(updatedDraft), false);
+        setLoading(false);
+        return;
+      }
+      try {
+        const availability = await searchRentals(updatedDraft);
+        const context = availabilityContext(availability);
+        setRentalContext(context);
+        publishRentalSearch(availability);
+        const place = `${availability.pickup.region}, ${availability.pickup.city}`;
+        const reply = availability.total
+          ? `${availability.total} cars are available in ${place} from ${availability.pickupAt} to ${availability.dropoffAt}: ${availability.availableCars.join(", ")}. Which one would you like to compare or reserve?`
+          : `There are no cars available in ${place} for that time. Try another region or different dates.`;
+        pushAssistantMessage(reply, false);
+        setLoading(false);
+        return;
+      } catch (error) {
+        pushAssistantMessage(error instanceof Error ? error.message : "I couldn't check that availability. Please adjust the dates or times.", false);
+        setLoading(false);
+        return;
+      }
+    }
+
     const history: ChatMessage[] = [
-      { role: "system", content: buildSystemPrompt() },
+      { role: "system", content: buildSystemPrompt(rentalContext) },
       ...messages.map((m) => ({ role: m.role, content: m.text }) as ChatMessage),
       { role: "user", content: text },
     ];
@@ -173,7 +365,7 @@ export default function AIAssistant() {
 
     if (replyText === null) {
       usedFallback = true;
-      replyText = offlineAssistantReply(history, lead);
+      replyText = offlineAssistantReply(history, lead, rentalContext);
     }
 
     pushAssistantMessage(replyText, usedFallback);
