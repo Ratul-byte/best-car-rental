@@ -107,7 +107,17 @@ export function recommendCars(input: RecommendationInput, limit = 3): Car[] {
     let score = car.rating * 10;
     if (input.budgetPerDay) {
       const diff = car.pricePerDay - input.budgetPerDay;
-      score -= diff > 0 ? diff * 1.5 : Math.abs(diff) * 0.2;
+      if (diff > 0) {
+        // Scale the over-budget penalty relative to the budget itself, not a flat
+        // per-dollar amount — otherwise an expensive halo car's high rating and
+        // keyword matches can outweigh being wildly unaffordable (e.g. a $480/day
+        // car still "winning" against a $55/day budget). A car costing double
+        // someone's budget should be effectively disqualified.
+        const overBudgetRatio = diff / input.budgetPerDay;
+        score -= overBudgetRatio * 60;
+      } else {
+        score -= Math.abs(diff) * 0.2;
+      }
     }
     if (input.passengers && car.seats >= input.passengers) score += 15;
     if (input.passengers && car.seats < input.passengers) score -= 40;
@@ -120,7 +130,16 @@ export function recommendCars(input: RecommendationInput, limit = 3): Car[] {
     }
     return { car, score };
   });
-  return scored
+
+  // When a budget is given, never recommend cars far outside it just to fill
+  // the result list — cap the pool to cars within a reasonable stretch of
+  // budget first, and only widen it if nothing at all qualifies.
+  const withinStretch = input.budgetPerDay
+    ? scored.filter((s) => s.car.pricePerDay <= input.budgetPerDay! * 1.5)
+    : scored;
+  const pool = withinStretch.length ? withinStretch : scored;
+
+  return pool
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map((s) => s.car);
@@ -129,7 +148,16 @@ export function recommendCars(input: RecommendationInput, limit = 3): Car[] {
 /** Finds any catalog cars mentioned by name inside a chunk of text (e.g. an AI reply). */
 export function extractMentionedCars(text: string): Car[] {
   const lower = text.toLowerCase();
-  return (cars as Car[]).filter((c) => lower.includes(c.name.toLowerCase()));
+  // Order by where each name actually appears in the text, not by catalog
+  // order — otherwise "I'd recommend the Porsche, Lambo, or Range Rover"
+  // could report the Range Rover first just because it happens to sit
+  // earlier in the catalog array, silently swapping which car callers treat
+  // as "the" car mentioned (e.g. resolveChosenCar's last-mentioned fallback).
+  return (cars as Car[])
+    .map((c) => ({ car: c, index: lower.indexOf(c.name.toLowerCase()) }))
+    .filter((m) => m.index !== -1)
+    .sort((a, b) => a.index - b.index)
+    .map((m) => m.car);
 }
 
 /**
@@ -243,7 +271,15 @@ export function answerAvailabilityConversation(
 /* ---------------------------------- Lead extraction (lightweight NLP) ---------------------------------- */
 
 const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i;
-const PHONE_RE = /(\+?\d[\d\s-]{7,}\d)/;
+// Requires phone-like grouping (a leading + or a separator — space/dash/dot —
+// somewhere in the middle) rather than accepting any bare run of 9+ digits,
+// which would otherwise also match plain dates like "2026-09-10" or a raw
+// numeric price. A lone unbroken digit run (no separators, no leading +) is
+// never treated as a phone number here.
+const PHONE_RE = /(\+\d[\d\s.-]{6,}\d|\b\d{2,4}[\s.-]\d{2,4}[\s.-]\d{2,6}\b)/;
+// An ISO date (YYYY-MM-DD) can still coincidentally match the grouped pattern
+// above (4 digits - 2 - 2), so explicitly reject anything shaped like one.
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const BUDGET_KEYWORD_RE = /budget|per day|\/day|afford|spend/i;
 // Prefer a number that's clearly a price (has a $ sign or a "/day"-style suffix)…
 const BUDGET_STRONG_RE = /\$\s?(\d{2,4})(?:\s?(?:\/day|per day|a day|dollars))?|(\d{2,4})\s?(?:\/day|per day|a day|dollars)\b/i;
@@ -267,7 +303,7 @@ export function extractLeadFragments(text: string): Partial<Lead> {
   if (email) fragment.email = email[0];
 
   const phone = text.match(PHONE_RE);
-  if (phone && !email) fragment.phone = phone[0].trim();
+  if (phone && !email && !ISO_DATE_RE.test(phone[0].trim())) fragment.phone = phone[0].trim();
 
   const passengers = text.match(PASSENGER_RE) ?? text.match(PASSENGER_ALT_RE);
   if (passengers) fragment.passengers = parseInt(passengers[1], 10);

@@ -344,7 +344,13 @@ export default function AIAssistant() {
     setLoading(true);
 
     const lastAssistantMessage = [...messages].reverse().find((message) => message.role === "assistant");
-    const lastMentionedCarName = lastAssistantMessage ? extractMentionedCars(lastAssistantMessage.text)[0]?.name : undefined;
+    // Prefer the car already settled on for this visitor (set once booking intent
+    // or an explicit choice was recognized) over re-scanning the assistant's last
+    // message — a recommendation reply can name several cars, and picking "the
+    // first one mentioned" there has no reliable connection to which car the
+    // visitor actually goes on to choose a few turns later.
+    const lastMentionedCars = lastAssistantMessage ? extractMentionedCars(lastAssistantMessage.text) : [];
+    const lastMentionedCarName = lead.carModel ?? lastMentionedCars[lastMentionedCars.length - 1]?.name;
     // Everything already known about the visitor's pick-up/drop-off search from an
     // earlier turn, so every branch below can attach it to the lead even when this
     // particular message doesn't repeat it.
